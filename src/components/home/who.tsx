@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { SectionHead } from "@/components/brand/headline";
 import { Loop } from "@/components/brand/loop";
 import { RichText } from "@/components/brand/rich-text";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { who } from "@/config/home-content";
 import room from "@/assets/home/small-hotel-room.jpg";
 import ballroom from "@/assets/home/full-service-event-space.jpg";
@@ -127,7 +127,9 @@ export function Who() {
                 <div className="fit-text">
                   <h3 className="type-h4">{title}</h3>
                   <p>{text}</p>
-                  <TextLink href={link.href}>{link.label}</TextLink>
+                  <Button href={link.href} variant="quiet" size="sm">
+                    {link.label}
+                  </Button>
                 </div>
               </li>
             ))}

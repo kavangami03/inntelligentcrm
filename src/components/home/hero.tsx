@@ -20,12 +20,7 @@ export function Hero() {
             <Button href={hero.primary.href} size="lg">
               {hero.primary.label}
             </Button>
-            <Button
-              href={hero.secondary.href}
-              size="lg"
-              variant="outline"
-              className="border-current/60"
-            >
+            <Button href={hero.secondary.href} size="lg" variant="outline">
               {hero.secondary.label}
             </Button>
           </div>

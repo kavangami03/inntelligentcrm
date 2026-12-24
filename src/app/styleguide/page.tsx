@@ -97,11 +97,12 @@ export default function StyleguidePage() {
       <Section tone="surface" spacing="sm">
         <h2 className="type-h3">Buttons</h2>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button>Primary</Button>
-          <Button variant="secondary">Secondary</Button>
+          <Button>Solid</Button>
           <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="link">Link</Button>
+          <Button variant="quiet">Quiet</Button>
+          <Button variant="outline" icon={null}>
+            Without icon
+          </Button>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Button size="sm">Small</Button>

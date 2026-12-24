@@ -1,44 +1,81 @@
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import "./button.css";
+
+type Look = {
+  /** The words on the button. */
+  children: string;
+  /** Said after them to screen readers, when the words alone don't tell where the button leads. */
+  hint?: string;
+  /** `solid` for the main action, `outline` beside it or at the end of a section, `quiet` in a card. */
+  variant?: "solid" | "outline" | "quiet";
+  /** `xs` is only for the line above the header. All others are at least 44px high. */
+  size?: "xs" | "sm" | "md" | "lg";
+  /** In the circle. `null` for a button of words only. */
+  icon?: LucideIcon | null;
+};
+type ButtonProps = Look &
+  (
+    | ({ href: string } & Omit<ComponentProps<typeof Link>, "href" | "children">)
+    | ({ href?: never } & Omit<ComponentProps<"button">, "children">)
+  );
 
 /**
- * One button system for links and buttons. Every size is ≥44px tall (touch target).
- * Variants use semantic colours, so they adapt inside .theme-dark / .theme-brand sections.
+ * Every button and button-like link of the site. The colours are semantic, so it adapts inside
+ * .theme-dark and .theme-brand. Hover and focus: see button.css.
  */
-export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-btn font-semibold whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 max-bp576:whitespace-normal [&_svg]:size-[1.1em] [&_svg]:shrink-0",
-  {
-    variants: {
-      variant: {
-        primary: "bg-primary text-on-primary hover:bg-primary-hover",
-        secondary: "bg-ink text-canvas hover:opacity-90",
-        outline: "border border-current/25 text-ink hover:border-current",
-        ghost: "text-ink hover:bg-surface-2",
-        link: "rounded-none text-link underline-offset-4 hover:underline",
-      },
-      size: {
-        sm: "min-h-11 px-5 text-small",
-        md: "min-h-12 px-6 text-h6",
-        lg: "min-h-13 px-7 text-h6",
-      },
-    },
-    defaultVariants: { variant: "primary", size: "md" },
-  },
-);
-
-type Variants = VariantProps<typeof buttonVariants>;
-type LinkButtonProps = Variants & ComponentProps<typeof Link>;
-type NativeButtonProps = Variants & ComponentProps<"button"> & { href?: never };
-
-export function Button(props: LinkButtonProps | NativeButtonProps) {
-  if (props.href !== undefined) {
-    const { variant, size, className, ...rest } = props as LinkButtonProps;
-    return <Link className={cn(buttonVariants({ variant, size }), className)} {...rest} />;
+export function Button({
+  children,
+  hint,
+  variant = "solid",
+  size = "md",
+  icon: Icon = ArrowRight,
+  className,
+  ...props
+}: ButtonProps) {
+  const look = cn("btn", `btn-${variant}`, `btn-${size}`, !Icon && "btn-plain", className);
+  const faces = (
+    <>
+      <span className="btn-face">
+        <span>
+          {children}
+          {hint && <span className="sr-only"> {hint}</span>}
+        </span>
+        {Icon && <i />}
+      </span>
+      <span aria-hidden className="btn-face btn-over" data-label={children}>
+        {Icon && (
+          <i>
+            <span>
+              <Icon />
+              {Icon === ArrowRight && <Icon />}
+            </span>
+          </i>
+        )}
+      </span>
+    </>
+  );
+  if (props.href === undefined) {
+    return (
+      <button type="button" className={look} {...props}>
+        {faces}
+      </button>
+    );
   }
-  const { variant, size, className, type = "button", ...rest } = props as NativeButtonProps;
+  // Phone and email addresses are not pages
+  if (!/^(\/|https?:)/.test(props.href)) {
+    const { href, ...rest } = props as ComponentProps<"a">;
+    return (
+      <a href={href} className={look} {...rest}>
+        {faces}
+      </a>
+    );
+  }
   return (
-    <button type={type} className={cn(buttonVariants({ variant, size }), className)} {...rest} />
+    <Link className={look} {...props}>
+      {faces}
+    </Link>
   );
 }

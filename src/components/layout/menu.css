@@ -107,7 +107,7 @@
     font-size: var(--text-small);
     color: var(--color-copy);
   }
-  .sheet-foot .arrow-link {
+  .sheet-foot .btn {
     flex: none;
   }
   .sheet-veil {
@@ -571,18 +571,11 @@
     gap: 0.75rem 2rem;
     margin-top: auto;
   }
-  .menu-end > a:not(.rounded-btn) {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    font-weight: 600;
-    color: var(--color-ink);
-  }
   @media (max-width: 575px) {
     .menu-list {
       grid-template-columns: minmax(0, 1fr);
     }
-    .menu-end > .rounded-btn {
+    .menu-end > .btn {
       width: 100%;
     }
     .menu-end {

@@ -1,6 +1,5 @@
 import { SectionHead } from "@/components/brand/headline";
 import { Keep } from "@/components/brand/keep";
-import { TextLink } from "@/components/brand/text-link";
 import { Button } from "@/components/ui/button";
 import { plans } from "@/config/home-content";
 import { cn } from "@/lib/utils";
@@ -46,9 +45,8 @@ export function PlanCards() {
                 </div>
               ))}
             </dl>
-            <Button href={cta.href}>
+            <Button href={cta.href} hint={`for ${name}`}>
               {cta.label}
-              <span className="sr-only"> for {name}</span>
             </Button>
           </article>
         ))}
@@ -67,7 +65,9 @@ export function Plans() {
         <SectionHead id="plans-title" text={plans.title} breakBefore="one price" />
         <PlanCards />
         <p className="section-end">
-          <TextLink href={plans.link.href}>{plans.link.label}</TextLink>
+          <Button href={plans.link.href} variant="outline">
+            {plans.link.label}
+          </Button>
         </p>
       </div>
     </section>

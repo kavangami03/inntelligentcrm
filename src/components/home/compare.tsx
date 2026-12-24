@@ -2,7 +2,7 @@ import { Check, Link2 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Headline } from "@/components/brand/headline";
 import { InView } from "@/components/brand/in-view";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { compare } from "@/config/home-content";
 import "./compare.css";
 
@@ -16,7 +16,9 @@ export function Compare() {
         <div>
           <Headline id="compare-title" text={compare.title} />
           <p>{compare.text}</p>
-          <TextLink href={compare.link.href}>{compare.link.label}</TextLink>
+          <Button href={compare.link.href} variant="outline">
+            {compare.link.label}
+          </Button>
         </div>
         <InView aria-hidden className="compare-sheet">
           <div className="compare-own" />

@@ -1,19 +1,21 @@
-/* INNtelligent Pro: the copy in the night sky above a hotel with its lights on. */
+/* INNtelligent Pro: a flat band with the copy in the night sky beside a hotel with its lights on. */
 @layer theme, base, components, utilities; /* fixed order, whichever file loads first */
 @layer components {
   .pro {
     isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
     text-align: center;
   }
   .pro-copy {
-    position: relative;
     z-index: 1;
     display: grid;
     justify-items: center;
-    padding: clamp(2.5rem, 1.7rem + 3.2vw, 4.75rem) clamp(1.25rem, 0.2rem + 4vw, 5rem) 0;
+    padding: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem) 0 clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem)
+      clamp(1.25rem, 0.5rem + 2vw, 3rem);
   }
   .pro-label {
-    padding: 0.3rem 0.9rem;
+    padding: 0.2rem 0.8rem;
     border: 1px solid var(--color-line);
     border-radius: 9em;
     font-size: var(--text-caption);
@@ -21,31 +23,40 @@
     color: var(--color-eyebrow);
   }
   .pro h2 {
-    margin-top: 1rem;
+    margin-top: 0.625rem;
+    font-size: clamp(1.5rem, 1.05rem + 0.95vw, 2.125rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
   .pro-text {
-    max-width: 38rem;
-    margin: 0.875rem 0 clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+    max-width: 31rem;
+    margin: 0.5rem 0 1.125rem;
     text-wrap: balance;
   }
   /* Blended over the panel, the black sky of the photo takes on the colour of the panel */
   .pro-night {
     position: relative;
-    height: clamp(15rem, 28.4vw, 33rem);
-    margin-top: clamp(-6rem, -5.1vw, 0rem);
     mix-blend-mode: screen;
-    mask-image: linear-gradient(#0000, #000 24%);
+    mask-image: linear-gradient(90deg, #0000, #000 34%);
   }
   .pro-night > img {
     object-fit: cover;
-    object-position: 50% 0;
+    object-position: 38% 22%;
   }
   @media (max-width: 767px) {
+    .pro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pro-copy {
+      padding: 1.75rem 1.25rem 0;
+    }
     .pro-night {
-      margin-top: 0.5rem;
+      height: 11rem;
+      margin-top: -0.5rem;
+      mask-image: linear-gradient(#0000, #000 30%);
     }
     .pro-night > img {
-      object-position: 38% 0;
+      object-position: 30% 0;
     }
   }
 

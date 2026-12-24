@@ -1,0 +1,137 @@
+/* One button family. Every button exists twice: as it is, and on top of that in the opposite
+   colours, seen only through a round hole. At rest the hole is the circle with the arrow. Pointed
+   at, it opens over the whole button, and each letter changes just as the edge passes it. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .btn {
+    --size: 3rem;
+    --gap: 0.3125rem; /* around the circle */
+    --dot: calc(var(--size) - 0.8125rem);
+    --back: var(--color-primary);
+    --front: var(--color-on-primary);
+    --ring: var(--color-primary);
+    --over: var(--color-on-primary);
+    --over-front: var(--color-primary);
+    display: inline-grid;
+    min-height: var(--size);
+    overflow: clip;
+    border: 1.5px solid var(--ring);
+    border-radius: calc(var(--size) / 2);
+    background: var(--back);
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--front);
+    cursor: pointer;
+    transition:
+      border-color 0.4s,
+      scale 0.3s var(--ease-out-expo);
+  }
+  .btn-outline,
+  .btn-quiet {
+    --back: transparent;
+    --front: var(--color-primary);
+    --over: var(--color-primary);
+    --over-front: var(--color-on-primary);
+  }
+  .btn-outline {
+    --ring: color-mix(in oklab, var(--color-primary) 45%, transparent);
+  }
+  /* Inside a card: words with a round arrow, a full button when it is pointed at */
+  .btn-quiet {
+    --ring: transparent;
+  }
+  .btn-xs {
+    --size: 2rem;
+    font-size: inherit;
+  }
+  .btn-sm {
+    --size: 2.75rem;
+    font-size: var(--text-small);
+  }
+  .btn-lg {
+    --size: 3.25rem;
+    font-size: var(--text-h6);
+  }
+
+  .btn-face {
+    display: flex;
+    grid-area: 1 / 1;
+    gap: 0.8em;
+    align-items: center;
+    padding: 0 var(--gap) 0 1.25em;
+  }
+  .btn-quiet > .btn-face {
+    padding-left: 1em;
+  }
+  .btn-face > span:first-child,
+  .btn-over::before {
+    flex: 1;
+  }
+  .btn-over::before {
+    content: attr(data-label);
+  }
+  .btn-face > i {
+    display: grid;
+    flex: none;
+    width: var(--dot);
+    aspect-ratio: 1;
+    place-content: center;
+  }
+  .btn-over {
+    background: var(--over);
+    color: var(--over-front);
+    clip-path: circle(calc(var(--dot) / 2) at calc(100% - var(--gap) - var(--dot) / 2) 50%);
+    transition: clip-path 0.6s cubic-bezier(0.35, 0, 0.15, 1);
+  }
+  /* The arrows run through a window: one leaves to the right, the next one comes from the left */
+  .btn-over > i > span {
+    display: grid;
+    overflow: clip;
+  }
+  .btn-over svg {
+    grid-area: 1 / 1;
+    width: 1.15em;
+    height: 1.15em;
+    transition: translate 0.6s cubic-bezier(0.35, 0, 0.15, 1);
+  }
+  .btn-over svg:nth-child(2) {
+    translate: -130%;
+  }
+  /* Only words: the hole is closed and opens from the lower edge */
+  .btn-plain > .btn-face {
+    padding-inline: 1.25em;
+  }
+  .btn-plain > .btn-over {
+    clip-path: circle(0% at 50% 120%);
+  }
+
+  @media (hover: hover) {
+    .btn:hover > .btn-over {
+      clip-path: circle(150% at calc(100% - var(--gap) - var(--dot) / 2) 50%);
+    }
+    .btn-plain:hover > .btn-over {
+      clip-path: circle(180% at 50% 120%);
+    }
+    .btn-outline:hover {
+      border-color: var(--over);
+    }
+    .btn:hover svg:nth-child(1):not(:only-child) {
+      translate: 130%;
+    }
+    .btn:hover svg:nth-child(2) {
+      translate: none;
+    }
+  }
+  .btn:focus-visible > .btn-over {
+    clip-path: circle(150% at calc(100% - var(--gap) - var(--dot) / 2) 50%);
+  }
+  .btn-plain:focus-visible > .btn-over {
+    clip-path: circle(180% at 50% 120%);
+  }
+  .btn:not(.btn-quiet):active {
+    scale: 0.97;
+  }
+}

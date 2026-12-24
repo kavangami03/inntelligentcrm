@@ -1,5 +1,5 @@
 import { SectionHead } from "@/components/brand/headline";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { what } from "@/config/home-content";
 import "./what.css";
 
@@ -17,7 +17,9 @@ export function What() {
             <ul>
               {what.links.map(({ label, href }) => (
                 <li key={href}>
-                  <TextLink href={href}>{label}</TextLink>
+                  <Button href={href} variant="quiet" size="sm">
+                    {label}
+                  </Button>
                 </li>
               ))}
             </ul>

@@ -3,15 +3,16 @@ import {
   ChartColumn,
   Check,
   Hotel,
+  type LucideIcon,
   MessageCircle,
   Mic,
   MonitorUp,
   MousePointer2,
+  Phone,
   PhoneOff,
   Plus,
   Users,
   Video,
-  type LucideIcon,
 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { Headline } from "@/components/brand/headline";
@@ -44,9 +45,9 @@ export function DemoCta() {
             <Button href={demoCta.cta.href} size="lg">
               {demoCta.cta.label}
             </Button>
-            <a href={phoneHref}>
-              {demoCta.call} {phone}
-            </a>
+            <Button href={phoneHref} size="lg" variant="outline" icon={Phone}>
+              {`${demoCta.call} ${phone}`}
+            </Button>
           </div>
           <p className="demo-mail">
             {demoCta.email} <a href={`mailto:${email}`}>{email}</a>

@@ -183,6 +183,41 @@
     color-scheme: light;
   }
 
+  /* Scrollbar: a slim brand handle without arrow buttons. The part of the page that has been read
+     is filled in, so the bar also shows the progress. */
+  ::-webkit-scrollbar {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+  ::-webkit-scrollbar-track-piece:start {
+    background: var(--color-accent-200);
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 5rem;
+    border: 3px solid transparent;
+    border-radius: 1rem;
+    background: var(--color-brand-800) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: var(--color-brand-600);
+  }
+  ::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--color-brand-900);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-brand-800) var(--color-surface);
+    }
+  }
+
   body {
     min-width: 320px;
     overflow-x: clip; /* safety net only. Never overflow-x: hidden (it breaks sticky) */

@@ -42,15 +42,20 @@ export function Header() {
             >
               {site.contact.phone}
             </a>
-            <Link
-              href={site.login.href}
-              className="inline-flex min-h-11 items-center text-small font-semibold text-ink transition-colors hover:text-primary max-bp1200:hidden"
-            >
-              {site.login.label}
-            </Link>
-            <Button href={site.cta.href} size="sm" className="max-bp375:hidden">
-              {site.cta.label}
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                href={site.login.href}
+                variant="outline"
+                size="sm"
+                icon={null}
+                className="max-bp1200:hidden"
+              >
+                {site.login.label}
+              </Button>
+              <Button href={site.cta.href} size="sm" className="max-bp375:hidden">
+                {site.cta.label}
+              </Button>
+            </div>
             <MenuPanel
               items={site.nav.map((group) => ({
                 label: group.label,

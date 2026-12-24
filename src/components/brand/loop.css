@@ -56,21 +56,12 @@
   html[data-still] [data-live] * {
     animation-play-state: paused !important;
   }
+  /* A tool, not an invitation: quieter than the buttons around it */
   .still-button {
-    display: inline-flex;
-    gap: 0.5rem;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--color-muted);
-  }
-  .still-button svg {
-    width: 1rem;
-    height: 1rem;
-  }
-  @media (hover: hover) {
-    .still-button:hover {
-      color: var(--color-ink);
-    }
+    --ring: color-mix(in oklab, var(--color-muted) 35%, transparent);
+    --front: var(--color-copy);
+    --over: var(--color-muted);
+    --over-front: var(--color-canvas);
   }
   /* Nothing moves then, so there is nothing to pause */
   @media (prefers-reduced-motion: reduce) {

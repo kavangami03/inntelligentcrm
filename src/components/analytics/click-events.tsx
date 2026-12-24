@@ -17,7 +17,7 @@ function eventFor(link: HTMLAnchorElement) {
   // To another part of the same page, like "Skip to main content"
   if (link.hash && link.pathname === location.pathname) return undefined;
   // Menu links are ways around the site. Only the buttons in a menu count.
-  if (link.closest("nav") && !link.classList.contains("rounded-btn")) return undefined;
+  if (link.closest("nav") && !link.classList.contains("btn")) return undefined;
   return byPage[link.pathname.replace(/\/$/, "")];
 }
 

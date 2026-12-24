@@ -1,5 +1,5 @@
 import { SectionHead } from "@/components/brand/headline";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { faq } from "@/config/home-content";
 import { Questions } from "./questions";
 
@@ -11,7 +11,9 @@ export function Faq() {
         <SectionHead id="faq-title" text={faq.title} />
         <Questions items={faq.items} />
         <p className="section-end">
-          <TextLink href={faq.link.href}>{faq.link.label}</TextLink>
+          <Button href={faq.link.href} variant="outline">
+            {faq.link.label}
+          </Button>
         </p>
       </div>
     </section>

@@ -13,18 +13,16 @@ export function Pro() {
       <div className="pro inset theme-dark">
         <div className="pro-copy">
           <p className="pro-label">{pro.label}</p>
-          <Headline id="pro-title" text={pro.title} />
+          <Headline id="pro-title" text={pro.title.replace("AI ", "AI\u00a0")} />
           <p className="pro-text">{pro.text}</p>
-          <Button href={pro.cta.href} size="lg">
-            {pro.cta.label}
-          </Button>
+          <Button href={pro.cta.href}>{pro.cta.label}</Button>
         </div>
         <InView className="pro-night">
           <Image
             src={night}
             alt={pro.photo}
             fill
-            sizes="(max-width: 767px) 170vw, 95vw"
+            sizes="(max-width: 767px) 130vw, 56vw"
             quality={75}
           />
         </InView>

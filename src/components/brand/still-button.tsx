@@ -2,6 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
 import "./loop.css";
 
 const root = () => document.documentElement;
@@ -23,9 +24,14 @@ export function StillButton() {
     listeners.forEach((listener) => listener());
   };
   return (
-    <button type="button" className="still-button" onClick={toggle}>
-      {still ? <Play aria-hidden /> : <Pause aria-hidden />}
+    <Button
+      variant="outline"
+      size="sm"
+      icon={still ? Play : Pause}
+      className="still-button"
+      onClick={toggle}
+    >
       {still ? "Play animations" : "Pause animations"}
-    </button>
+    </Button>
   );
 }

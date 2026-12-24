@@ -4,7 +4,7 @@ import type { ComponentType } from "react";
 import { SectionHead } from "@/components/brand/headline";
 import { Loop } from "@/components/brand/loop";
 import { StillButton } from "@/components/brand/still-button";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { features } from "@/config/home-content";
 import {
   GridPanel,
@@ -47,7 +47,9 @@ export function Features() {
               <li key={id}>
                 <h3 className="type-h3">{title}</h3>
                 <p>{text}</p>
-                <TextLink href={link.href}>{link.label}</TextLink>
+                <Button href={link.href} variant="quiet" size="sm">
+                  {link.label}
+                </Button>
                 <Loop className="tile-stage" {...scene}>
                   <Screen label={alt} />
                 </Loop>
@@ -72,7 +74,9 @@ export function Features() {
           })}
         </ul>
         <div className="section-end">
-          <TextLink href={features.link.href}>{features.link.label}</TextLink>
+          <Button href={features.link.href} variant="outline">
+            {features.link.label}
+          </Button>
           <StillButton />
         </div>
       </div>

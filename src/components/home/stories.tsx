@@ -1,6 +1,6 @@
 import { Quote } from "lucide-react";
 import { SectionHead } from "@/components/brand/headline";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { stories } from "@/config/home-content";
 import "./stories.css";
 
@@ -32,7 +32,9 @@ export function Stories() {
         <SectionHead id="stories-title" text={stories.title} />
         <StoryList quotes={stories.quotes} />
         <p className="section-end">
-          <TextLink href={stories.link.href}>{stories.link.label}</TextLink>
+          <Button href={stories.link.href} variant="outline">
+            {stories.link.label}
+          </Button>
         </p>
       </div>
     </section>

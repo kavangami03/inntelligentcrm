@@ -50,8 +50,8 @@
     margin-top: 0.75rem;
     text-wrap: balance;
   }
-  .why .arrow-link {
-    margin-top: 0.5rem;
+  .why-text > .btn {
+    margin-top: 1.25rem;
   }
   .why-scene {
     position: relative;
@@ -323,7 +323,7 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: clamp(13rem, 21vw, 22rem);
+    width: clamp(14rem, 24vw, 25rem);
     border-top: 1px solid var(--color-line);
     translate: -50% 0;
     content: "";
@@ -336,38 +336,23 @@
     letter-spacing: -0.03em;
     color: #ffffff;
   }
+  /* On the line between the two prices. A plain label: it must not look like a button. */
   .price-users {
-    display: grid;
-    align-self: center;
-    padding: 0.7em 1.3em 0.7em 1.1em;
-    border-radius: 9em;
-    background: #ffffff;
-    font-weight: 600;
-    white-space: nowrap;
-    color: var(--color-brand-800);
-  }
-  /* One number at a time: the old one is gone before the next one rises */
-  .price-users > span {
     display: flex;
-    grid-area: 1 / 1;
     gap: 0.6em;
     align-items: center;
-    justify-content: center;
-    transition:
-      opacity 0.25s 0.14s,
-      translate 0.55s 0.12s var(--ease-out-expo);
-  }
-  .price-users > :not([data-on]) {
-    opacity: 0;
-    translate: 0 0.5em;
-    transition:
-      opacity 0.12s,
-      translate 0s 0.12s;
+    align-self: center;
+    padding-inline: 1em;
+    background: var(--color-canvas);
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem);
+    font-weight: 600;
+    white-space: nowrap;
+    color: #ffffff;
   }
   .price-users svg {
-    width: 1.25em;
-    height: 1.25em;
-    color: var(--color-accent-600);
+    width: 1.3em;
+    height: 1.3em;
+    color: var(--color-accent-300);
   }
   .crowd {
     --step: 4;

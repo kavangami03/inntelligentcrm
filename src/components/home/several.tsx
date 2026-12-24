@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowLeftRight, Check, ConciergeBell, Copy, StickyNote, UserPlus } from "lucide-react";
 import { SectionHead } from "@/components/brand/headline";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { several } from "@/config/home-content";
 import riverside from "@/assets/home/hotel-riverside.jpg";
 import lakeside from "@/assets/home/hotel-lakeside.jpg";
@@ -90,7 +90,9 @@ export function Several() {
           </figcaption>
         </figure>
         <p className="section-end">
-          <TextLink href={link.href}>{link.label}</TextLink>
+          <Button href={link.href} variant="outline">
+            {link.label}
+          </Button>
         </p>
       </div>
     </section>

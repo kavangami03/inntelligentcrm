@@ -167,11 +167,10 @@
     margin-top: 0.5rem;
     text-wrap: balance;
   }
-  .fit-text .arrow-link {
+  .fit-text .btn {
     margin-top: auto;
-    padding-top: 0.375rem;
   }
-  .fit-text .arrow-link::after {
+  .fit-text .btn::after {
     position: absolute;
     inset: 0;
     content: "";

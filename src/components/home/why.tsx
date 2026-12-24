@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { Check, Lightbulb, Phone, UserRound } from "lucide-react";
+import { Check, Lightbulb, Phone, UsersRound } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { SectionHead } from "@/components/brand/headline";
 import { Loop } from "@/components/brand/loop";
-import { TextLink } from "@/components/brand/text-link";
+import { Button } from "@/components/ui/button";
 import { StackCards } from "@/components/motion/stack-cards";
 import { plans, why } from "@/config/home-content";
 import { cn } from "@/lib/utils";
@@ -100,14 +100,7 @@ const price = (
       ))}
     </div>
     <div aria-hidden className="price-users">
-      {[...crowd.map((n) => (n === 1 ? "1 user" : `${n} users`)), why.price.users].map(
-        (label, i, all) => (
-          <span key={label} {...turn(i, all.length, 4)}>
-            <UserRound />
-            {label}
-          </span>
-        ),
-      )}
+      <UsersRound /> {why.price.users}
     </div>
     <div aria-hidden className="crowd">
       {rows.map((row, r) => (
@@ -144,7 +137,11 @@ export function Why() {
                 <div className="why-text">
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  {link && <TextLink href={link.href}>{link.label}</TextLink>}
+                  {link && (
+                    <Button href={link.href} variant="outline" size="sm">
+                      {link.label}
+                    </Button>
+                  )}
                   {quote && (
                     <figure>
                       <blockquote>“{quote.text}”</blockquote>

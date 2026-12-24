@@ -28,7 +28,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { TextLink } from "@/components/brand/text-link";
 import { Button } from "@/components/ui/button";
 import { videos } from "@/config/articles";
 import { site, type MenuColumn, type NavGroup } from "@/config/site";
@@ -209,7 +208,9 @@ export function MenuSheet({ group }: { group: NavGroup }) {
       <Main columns={group.columns!} />
       <div className="sheet-foot">
         <p>{group.blurb}</p>
-        <TextLink href={group.href}>{group.more!}</TextLink>
+        <Button href={group.href} variant="quiet" size="sm">
+          {group.more!}
+        </Button>
       </div>
     </>
   );
@@ -243,7 +244,9 @@ export function MenuList({ group }: { group: NavGroup }) {
           }),
         )}
       </ul>
-      <TextLink href={group.href}>{group.more!}</TextLink>
+      <Button href={group.href} variant="quiet" size="sm">
+        {group.more!}
+      </Button>
     </>
   );
 }

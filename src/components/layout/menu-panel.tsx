@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useLenis } from "lenis/react";
-import { Plus } from "lucide-react";
+import { Phone, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 
@@ -119,8 +119,12 @@ export function MenuPanel({ items }: { items: Item[] }) {
             <Button href={site.cta.href} size="lg">
               {site.cta.label}
             </Button>
-            <a href={site.contact.phoneHref}>{site.contact.phone}</a>
-            <Link href={site.login.href}>{site.login.label}</Link>
+            <Button href={site.contact.phoneHref} size="lg" variant="outline" icon={Phone}>
+              {site.contact.phone!}
+            </Button>
+            <Button href={site.login.href} size="lg" variant="outline" icon={null}>
+              {site.login.label}
+            </Button>
           </div>
         </nav>
       </div>
