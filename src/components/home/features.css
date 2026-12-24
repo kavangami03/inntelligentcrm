@@ -1,0 +1,167 @@
+/* Features: six questions. Each is answered by a scene on a coloured stage (see screens/scenes.css). */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2.5rem, 1.9rem + 2vw, 4rem) var(--spacing-grid);
+    text-align: center;
+  }
+  /* Stage, title, text and link line up across a row */
+  .tiles > li {
+    position: relative;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    gap: 0;
+    justify-items: center;
+  }
+  .tiles h3 {
+    align-self: end;
+    margin-top: clamp(1.125rem, 0.95rem + 0.6vw, 1.625rem);
+  }
+  .tiles p {
+    max-width: 27rem;
+    margin-top: 0.375rem;
+    padding-inline: 1rem;
+    text-wrap: balance;
+  }
+  .tiles .arrow-link {
+    margin-top: 0.125rem;
+  }
+  /* The link covers the whole tile */
+  .tiles .arrow-link::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+  }
+
+  /* ---------- Stage ---------- */
+  .tile-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem);
+    grid-row: 1;
+    place-content: center;
+    width: 100%;
+    height: clamp(23rem, 17.4rem + 7.6vw, 26.5rem);
+    padding-inline: calc(15% - 1.75rem);
+    border-radius: calc(var(--radius-card) * 1.2);
+    background: var(--stage);
+    container-type: inline-size;
+  }
+  .tiles > li {
+    --stage: var(--color-brand-800);
+  }
+  .tiles > li:nth-child(3) {
+    --stage: var(--color-brand-950);
+  }
+  .tiles > li:nth-child(4) {
+    --stage: var(--color-surface-2);
+  }
+  .tiles > li:is(:nth-child(2), :nth-child(6)) {
+    --stage: var(--color-accent-200);
+  }
+  /* --out: how far the answer reaches beyond the screen, at most half of the stage padding */
+  .tile-stage > .mini {
+    --out: min(1.1em, 12cqw - 1.4rem);
+    overflow: visible;
+    border-radius: 1.1em;
+    box-shadow: 0 1.75em 3em -1.75em rgb(10 27 48 / 0.6);
+    font-size: clamp(12px, 7.85px + 1.65cqw, 15px);
+  }
+  /* ---------- Extras ---------- */
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(2.5rem, 1.9rem + 2vw, 4rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .extras > li + li {
+    border-left: 1px solid var(--color-line);
+  }
+  .extras a {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    height: 100%;
+    padding: 1.375rem clamp(1.25rem, 0.8rem + 1.2vw, 2rem);
+  }
+  .extras span {
+    flex: 1;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .extras b {
+    display: block;
+    font-size: var(--text-h5);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .extras svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: var(--color-primary);
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .extras svg:last-child {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  @media (hover: hover) {
+    .extras a:hover b {
+      color: var(--color-primary);
+    }
+    .extras a:hover svg:last-child {
+      transform: translateX(0.25rem);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Two columns: dark and light keep alternating */
+    .tiles > li:nth-child(3) {
+      --stage: var(--color-surface-2);
+    }
+    .tiles > li:nth-child(4) {
+      --stage: var(--color-brand-950);
+    }
+  }
+  @media (max-width: 1023px) {
+    .extras {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .extras > li + li {
+      border-top: 1px solid var(--color-line);
+      border-left: 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tiles > li:nth-child(3) {
+      --stage: var(--color-brand-950);
+    }
+    .tiles > li:nth-child(4) {
+      --stage: var(--color-surface-2);
+    }
+  }
+
+  /* The screen rises a little on hover */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile-stage > .mini {
+      transition: translate 0.6s var(--ease-out-expo);
+    }
+    .tiles > li:hover .mini {
+      translate: 0 -0.5em;
+    }
+  }
+}

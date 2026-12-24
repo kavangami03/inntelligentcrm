@@ -1,0 +1,592 @@
+/* ==========================================================================
+   Header menus: names in the bar, a sheet for each on desktop, one panel on phones.
+   ========================================================================== */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  /* ---------- Names in the bar ---------- */
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.75rem;
+    padding-inline: 0.9375rem;
+    border-radius: var(--radius-btn);
+    font-size: var(--text-small);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-ink);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .nav-item[data-active] {
+    color: var(--color-primary);
+  }
+  .nav-item:is(:hover, [aria-expanded="true"]) {
+    background: var(--color-surface);
+    color: var(--color-primary);
+  }
+  .nav-item svg {
+    width: 1rem;
+    height: 1rem;
+    margin-right: -0.2rem;
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .nav-item[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  @media (max-width: 1399px) {
+    .nav-item {
+      padding-inline: 0.7rem;
+    }
+  }
+  @media (max-width: 1299px) {
+    .nav-item {
+      gap: 0.2rem;
+      padding-inline: 0.55rem;
+    }
+  }
+
+  /* ---------- Sheet ---------- */
+  .sheet {
+    --sheet: 26rem; /* the same height for all four, so nothing jumps between them */
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 1;
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    pointer-events: none;
+    transition:
+      opacity 0.2s,
+      transform 0.45s var(--ease-out-expo),
+      visibility 0s 0.2s;
+  }
+  [data-near] .sheet {
+    display: block;
+  }
+  .sheet[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  [data-moved] .sheet {
+    transition: none;
+  }
+  .sheet-box {
+    padding-top: 0.625rem; /* part of the menu: crossing the gap does not close it */
+  }
+  .sheet[data-open] .sheet-box {
+    pointer-events: auto;
+  }
+  .sheet-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: var(--sheet);
+    max-height: calc(100svh - var(--spacing-header) - 1.25rem);
+    overflow: hidden auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    box-shadow: 0 2rem 4rem -1.75rem rgb(10 27 48 / 0.35);
+  }
+  .sheet-card > :first-child {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+  .sheet-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0.375rem 2.25rem;
+    background: var(--color-surface);
+    font-size: var(--text-small);
+    color: var(--color-copy);
+  }
+  .sheet-foot .arrow-link {
+    flex: none;
+  }
+  .sheet-veil {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100svh - var(--spacing-header));
+    visibility: hidden;
+    background: color-mix(in oklab, var(--color-surface-2) 78%, transparent);
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      visibility 0s 0.3s;
+  }
+  .sheet-veil[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  /* The parts of a sheet arrive one after the other */
+  .sheet[data-open] :is(.menu-features, .menu-resources, .menu-compare) > *,
+  .sheet[data-open] .menu-hotels > li {
+    animation: menu-in 0.5s var(--ease-out-expo) backwards;
+  }
+  .sheet[data-open] .sheet-card > * > :nth-child(2) {
+    animation-delay: 0.04s;
+  }
+  .sheet[data-open] .sheet-card > * > :nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .sheet[data-open] .sheet-card > * > :nth-child(n + 4) {
+    animation-delay: 0.12s;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.625rem);
+    }
+  }
+
+  /* ---------- Rows with an icon: Features, Resources ---------- */
+  .menu-features,
+  .menu-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(17.5rem, 1.15fr);
+  }
+  .menu-column {
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-column > p {
+    margin-bottom: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .menu-column > ul {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+  }
+  .menu-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    height: 100%;
+    min-height: 4rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 1rem;
+    line-height: 1.4;
+    transition: background-color 0.2s;
+  }
+  .menu-icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.8rem;
+    background: var(--color-surface);
+    color: var(--color-primary);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .menu-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 1.9;
+  }
+  .sheet b:not(.mini b) {
+    display: block;
+    font-size: var(--text-h6);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .sheet small {
+    display: block;
+    font-size: var(--text-caption);
+    color: var(--color-muted);
+  }
+  [data-on] > .menu-row,
+  .menu-row:is(:hover, [aria-current]) {
+    background: var(--color-surface);
+  }
+  [data-on] > .menu-row .menu-icon,
+  .menu-row:is(:hover, [aria-current]) .menu-icon {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  @media (max-width: 1399px) {
+    .menu-features,
+    .menu-resources {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(16rem, 1fr);
+    }
+    /* The names take what they need, the picture gets the rest */
+    .menu-features {
+      grid-template-columns: repeat(3, auto) minmax(0, 1fr);
+    }
+    .sheet-card > :is(.menu-features, .menu-resources) {
+      gap: 0.75rem;
+    }
+    .menu-row {
+      gap: 0.625rem;
+      padding-inline: 0.5rem;
+    }
+    .menu-column > p {
+      padding-inline: 0.5rem;
+    }
+  }
+
+  /* ---------- Features: the module under the pointer ---------- */
+  .menu-preview {
+    position: relative;
+    container-type: inline-size;
+    overflow: clip;
+    border-radius: 1.125rem;
+    background: var(--color-primary);
+  }
+
+  /* ---------- Hotel types: photos ---------- */
+  .sheet-card > .menu-hotels {
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 0.5rem;
+    padding: 1rem;
+  }
+  /* All photos are as tall, so the names start on one line */
+  .menu-hotels > li,
+  .menu-hotels a {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .menu-hotels a {
+    padding: 0.5rem 0.5rem 0.875rem;
+    border-radius: 1.25rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    transition: background-color 0.2s;
+  }
+  .menu-photo {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 11rem;
+    margin-bottom: 0.75rem;
+    overflow: clip;
+    border-radius: 0.875rem;
+    background: var(--color-surface-2);
+  }
+  .menu-photo img {
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .menu-hotels a:is(:hover, [aria-current]) {
+    background: var(--color-surface);
+  }
+  .menu-hotels a:hover b {
+    color: var(--color-primary);
+  }
+  .menu-hotels a:hover img,
+  .menu-video:hover img {
+    transform: scale(1.05);
+  }
+
+  /* ---------- Compare: us, vs, and a name ---------- */
+  .menu-compare {
+    grid-template-columns: minmax(18.75rem, 1.15fr) minmax(0, 3fr);
+  }
+  .sheet-card > .menu-compare {
+    gap: 2.5rem;
+  }
+  .menu-us {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1.5rem 2.5rem 1.5rem 1.75rem;
+    border-radius: 1.125rem;
+  }
+  .menu-us > p {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .menu-us > ul {
+    margin: 0.75rem 0 1.25rem;
+    font-size: var(--text-h6);
+    line-height: 1.4;
+    color: var(--color-copy);
+  }
+  .menu-us li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-block: 0.3rem;
+  }
+  .menu-us li svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    stroke-width: 2.5;
+    color: var(--color-accent-300);
+  }
+  .menu-vs {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
+    place-items: center;
+    border: 0.375rem solid #ffffff;
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-size: var(--text-h5);
+    font-weight: 700;
+    color: var(--color-gray-950);
+    transform: translate(50%, -50%);
+  }
+  .menu-names {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .menu-names a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 8rem;
+    padding: 1rem 0.875rem 0.875rem 1.25rem;
+    border-radius: 1.125rem;
+    background: var(--color-surface);
+    line-height: 1.4;
+    text-wrap: balance;
+    transition: background-color 0.2s;
+  }
+  .menu-names b {
+    font-size: var(--text-h4);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .menu-names small {
+    margin-top: 0.25rem;
+  }
+  @media (max-width: 1299px) {
+    .menu-names a {
+      padding-left: 1rem;
+    }
+    .menu-names b {
+      font-size: var(--text-h5);
+    }
+  }
+  .menu-names i {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    margin: auto 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-canvas);
+    color: var(--color-primary);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .menu-names svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .menu-names a:is(:hover, [aria-current]) {
+    background: var(--color-surface-2);
+  }
+  .menu-names a:is(:hover, [aria-current]) i {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  /* ---------- Resources: the video ---------- */
+  .menu-video {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.5rem 1rem;
+    border-radius: 1.125rem;
+    background: var(--color-primary);
+    line-height: 1.4;
+    text-align: center;
+  }
+  .menu-video b {
+    color: #ffffff;
+  }
+  .menu-video small {
+    color: var(--color-accent-100);
+  }
+  .menu-video .menu-photo {
+    border-radius: 0.75rem;
+  }
+  .menu-video img {
+    object-position: 0 0;
+  }
+  .menu-video i {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin: auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 0.375rem rgb(255 255 255 / 0.85);
+    color: #ffffff;
+  }
+  .menu-video svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-left: 0.2rem;
+    fill: currentColor;
+  }
+
+  /* ---------- Phones and tablets ---------- */
+  .menu-toggle {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    place-items: center;
+    color: var(--color-ink);
+  }
+  .menu-toggle path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transform-origin: 14px 14px;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .menu-toggle[aria-expanded="true"] path:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] path:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  .menu-panel {
+    position: fixed;
+    inset: var(--menu-top, var(--spacing-header)) 0 0; /* set on opening: the top bar may be above */
+    z-index: 1;
+    visibility: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-canvas);
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition:
+      opacity 0.25s,
+      transform 0.45s var(--ease-out-expo),
+      visibility 0s 0.25s;
+  }
+  .menu-panel[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .menu-panel > nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 100%;
+    padding-block: 0.5rem 2rem;
+  }
+  .menu-panel > nav > ul > li {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .menu-name {
+    display: flex;
+    width: 100%;
+    min-height: 3.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    text-align: left;
+    color: var(--color-ink);
+  }
+  .menu-name svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+    color: var(--color-primary);
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  [data-on] > .menu-name {
+    color: var(--color-primary);
+  }
+  [data-on] > .menu-name svg {
+    transform: rotate(45deg);
+  }
+  .menu-panel li > div:not([hidden]) {
+    padding-bottom: 1rem;
+    animation: menu-in 0.45s var(--ease-out-expo);
+  }
+  .menu-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .menu-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 3.25rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-copy);
+  }
+  .menu-list .menu-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+  }
+  .menu-list img {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.8rem;
+    object-fit: cover;
+  }
+  .menu-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    margin-top: auto;
+  }
+  .menu-end > a:not(.rounded-btn) {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  @media (max-width: 575px) {
+    .menu-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .menu-end > .rounded-btn {
+      width: 100%;
+    }
+    .menu-end {
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,149 @@
+/* Questions: a list on the left, the chosen answer on a white sheet that joins its question. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  /* On the homepage the band stands between two coloured panels */
+  .faq-band {
+    margin-block: var(--spacing-section);
+  }
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(var(--count), minmax(3.5rem, 1fr));
+    max-width: 82rem;
+    margin-inline: auto;
+  }
+  /* The sheet, and the tab that slides to the chosen question. Every row is equally high. */
+  .faq::before,
+  .faq::after {
+    content: "";
+    grid-area: 1 / 1 / 2 / 2;
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+  }
+  .faq::before {
+    margin-right: calc(var(--radius-card) * -1);
+    border-radius: var(--radius-card) 0 0 var(--radius-card);
+    transform: translateY(calc(var(--open) * 100%));
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .faq::after {
+    grid-area: 1 / 2 / -1 / 3;
+  }
+  .faq-item {
+    display: contents;
+  }
+  .faq h3 {
+    z-index: 1;
+    grid-area: var(--row) / 1;
+    border-top: 1px solid var(--color-line);
+    font: inherit;
+    letter-spacing: inherit;
+    transition: border-color 0.2s;
+  }
+  .faq-item:first-child h3,
+  .faq-item[data-open] h3,
+  .faq-item[data-open] + .faq-item h3 {
+    border-color: transparent;
+  }
+  .faq button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem clamp(1.25rem, 0.8rem + 0.9vw, 2rem);
+    border-radius: var(--radius-card);
+    font-size: var(--text-h5);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    text-align: left;
+    text-wrap: balance;
+    color: var(--color-ink);
+    transition: color 0.2s;
+  }
+  .faq svg {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-accent-500);
+    transition:
+      opacity 0.2s,
+      transform 0.3s var(--ease-out-expo);
+  }
+  .faq-item[data-open] button {
+    color: var(--color-primary);
+  }
+  .faq-item[data-open] svg {
+    opacity: 0;
+  }
+  .faq-answer {
+    z-index: 1;
+    display: grid;
+    grid-area: 1 / 2 / -1 / 3;
+    align-items: center;
+    padding: clamp(1.75rem, 0.8rem + 2vw, 3rem) clamp(2rem, 0.4rem + 3.4vw, 4.5rem);
+    visibility: hidden;
+    opacity: 0;
+  }
+  .faq-item[data-open] .faq-answer {
+    visibility: visible;
+    opacity: 1;
+    animation: answer-in 0.45s var(--ease-out-expo);
+  }
+  .faq-answer p {
+    font-size: var(--text-lead);
+    line-height: 1.65;
+  }
+  @media (hover: hover) {
+    .faq-item:not([data-open]) button:hover {
+      color: var(--color-primary);
+    }
+    .faq-item:not([data-open]) button:hover svg {
+      transform: translateX(0.25rem);
+    }
+  }
+  @keyframes answer-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  /* Tablets and phones: the answer opens below its question */
+  @media (max-width: 991px) {
+    .faq {
+      display: block;
+      max-width: 44rem;
+    }
+    .faq::before,
+    .faq::after {
+      content: none;
+    }
+    .faq-item {
+      display: block;
+      border-radius: var(--radius-card);
+    }
+    .faq-item[data-open] {
+      background: var(--color-canvas);
+    }
+    .faq button {
+      min-height: 3.75rem;
+    }
+    .faq svg {
+      rotate: 90deg;
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 clamp(1.25rem, 0.8rem + 0.9vw, 2rem) 1.5rem;
+    }
+    .faq-item[data-open] .faq-answer {
+      display: block;
+    }
+    .faq-answer p {
+      font-size: var(--text-body);
+      line-height: var(--text-body--line-height);
+    }
+  }
+}

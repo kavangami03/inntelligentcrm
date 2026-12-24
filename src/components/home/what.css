@@ -1,0 +1,190 @@
+/* What is INNtelligent CRM?: text on the left, comparison table on the right. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .what {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    gap: clamp(2rem, 0.5rem + 4.2vw, 6rem);
+    align-items: center;
+  }
+  .what-text > p:first-child {
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: var(--text-lead--line-height);
+    color: var(--color-ink);
+  }
+  .what-text > p + p {
+    margin-top: 1rem;
+  }
+  .what-text > ul {
+    margin-top: 1rem;
+  }
+
+  .fit-table {
+    --pad: clamp(1rem, 0.6rem + 1vw, 1.75rem);
+    width: 100%;
+    border-radius: var(--radius-card);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--color-canvas);
+    font-size: var(--text-body);
+    line-height: 1.45;
+    table-layout: fixed;
+    text-align: center;
+  }
+  .fit-table caption {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: var(--text-h4--line-height);
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+  .fit-table :is(td, th) {
+    padding: clamp(0.875rem, 0.7rem + 0.55vw, 1.375rem) var(--pad);
+    text-wrap: balance;
+    vertical-align: middle;
+  }
+  .fit-table thead td {
+    width: 18%;
+  }
+  .fit-table thead th {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .fit-table thead th:nth-child(2) {
+    width: 33%;
+  }
+  .fit-table tbody :is(td, th) {
+    border-top: 1px solid var(--color-line);
+  }
+  .fit-table tbody th {
+    font-weight: 600;
+    text-align: left;
+    color: var(--color-ink);
+  }
+  /* The column this page is about */
+  .fit-table thead th:nth-child(2),
+  .fit-table tbody td:nth-child(2) {
+    border-color: color-mix(in oklab, #ffffff 22%, var(--color-brand-800));
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .fit-table thead th:nth-child(2) {
+    border-radius: 0.875rem 0.875rem 0 0;
+    box-shadow: 0 -0.5rem 0 var(--color-brand-800);
+    font-size: var(--text-h4);
+  }
+  .fit-table tbody td:nth-child(2) {
+    font-weight: 500;
+  }
+  .fit-table tbody tr:last-child td:nth-child(2) {
+    border-radius: 0 0 0.875rem 0.875rem;
+    box-shadow: 0 0.5rem 0 var(--color-brand-800);
+  }
+
+  @media (max-width: 1199px) {
+    .what {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .what-text {
+      max-width: 46rem;
+      margin-inline: auto;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .what-text > ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 2rem;
+    }
+  }
+
+  /* Phones: one card per kind of CRM, built from the same table */
+  @media (max-width: 767px) {
+    .fit-table,
+    .fit-table caption {
+      display: block;
+    }
+    .fit-table {
+      background: none;
+    }
+    .fit-table thead,
+    .fit-table tbody {
+      display: contents;
+    }
+    .fit-table {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .fit-table caption {
+      margin-bottom: 1rem;
+      order: -1;
+    }
+    .fit-table tr {
+      display: contents;
+    }
+    .fit-table thead td,
+    .fit-table tbody th {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    /* Order: column by column. Every kind of CRM has five cells. */
+    .fit-table :is(th, td):nth-child(2) {
+      order: 1;
+    }
+    .fit-table :is(th, td):nth-child(3) {
+      order: 2;
+    }
+    .fit-table :is(th, td):nth-child(4) {
+      order: 3;
+    }
+    .fit-table thead th:nth-child(n + 2) {
+      width: auto;
+      padding: 1rem 1.25rem 0.875rem;
+      border-radius: 1rem 1rem 0 0;
+      background: var(--color-canvas);
+      box-shadow: none;
+      font-size: var(--text-h4);
+    }
+    .fit-table thead th:nth-child(n + 3) {
+      margin-top: 0.75rem;
+    }
+    .fit-table tbody td {
+      display: grid;
+      grid-template-columns: 6.25rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--color-canvas);
+      text-align: left;
+      text-wrap: wrap;
+    }
+    .fit-table tbody td::before {
+      content: attr(data-label);
+      font-size: var(--text-small);
+      font-weight: 500;
+      color: var(--color-muted);
+    }
+    .fit-table tbody tr:last-child td {
+      padding-bottom: 1.125rem;
+      border-radius: 0 0 1rem 1rem;
+    }
+    .fit-table thead th:nth-child(2),
+    .fit-table tbody td:nth-child(2) {
+      background: var(--color-brand-800);
+    }
+    .fit-table tbody td:nth-child(2)::before {
+      color: var(--color-accent-200);
+    }
+    .fit-table tbody tr:last-child td:nth-child(2) {
+      box-shadow: none;
+    }
+  }
+}

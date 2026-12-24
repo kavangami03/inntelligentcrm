@@ -1,0 +1,182 @@
+/* Footer: the main pages, four ways to reach the team or the app, then the small print. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .footer {
+    padding-block: clamp(3rem, 2.4rem + 2.6vw, 5rem) clamp(1.75rem, 1.5rem + 0.9vw, 2.5rem);
+  }
+  .footer a {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  /* Logo and main pages, on one line where they fit */
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 1rem + 0.8vw, 2rem) 3rem;
+  }
+  .footer-top img {
+    width: 15rem;
+    height: auto;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(1.5rem, 0.6rem + 1.4vw, 2.5rem);
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* Phone, email and the two app stores: every cell is one link */
+  .footer-ways {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr 1fr;
+    gap: 1px;
+    overflow: clip;
+    margin-top: clamp(1.75rem, 1.4rem + 1.6vw, 3rem);
+    border-radius: var(--radius-card);
+    background: var(--color-line);
+  }
+  .footer-ways a {
+    display: block;
+    height: 100%;
+    padding: clamp(1.25rem, 0.95rem + 1.1vw, 2.125rem) 1rem;
+    background: var(--color-surface);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  .footer-ways small {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: var(--text-small);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+
+  /* Small print on the left, legal pages and social links on the right */
+  .footer-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-top: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    font-size: var(--text-small);
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .footer-end p a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .footer-more {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+  .footer-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    white-space: nowrap;
+    color: var(--color-copy);
+  }
+  .footer-social {
+    display: flex;
+    gap: 0.625rem;
+  }
+  .footer-social a {
+    justify-content: center;
+    width: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-ink);
+  }
+  .footer-social svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  @media (hover: hover) {
+    :is(.footer-links, .footer-more) a:hover {
+      color: var(--color-link);
+    }
+    .footer-ways a:hover {
+      background: var(--color-surface-2);
+    }
+    .footer-social a:hover {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: var(--color-canvas);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .footer-top,
+    .footer-end {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-end {
+      flex-direction: column-reverse;
+    }
+  }
+  @media (max-width: 991px) {
+    .footer-ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* Eight links: two even rows on tablets, four on phones */
+    .footer-top nav {
+      width: 100%;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .footer-links a {
+      display: flex;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 767px) {
+    .footer-ways {
+      grid-template-columns: 1fr 1.25fr;
+    }
+    .footer-links {
+      grid-template-columns: repeat(4, auto);
+    }
+  }
+  @media (max-width: 575px) {
+    .footer-ways,
+    .footer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .footer-ways li:nth-child(-n + 2) {
+      grid-column: span 2;
+    }
+    .footer-more {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-social {
+      order: -1;
+      justify-content: center;
+      width: 100%;
+    }
+    .footer-end p {
+      text-wrap: balance;
+    }
+  }
+}

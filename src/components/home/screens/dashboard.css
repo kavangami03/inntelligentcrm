@@ -1,0 +1,326 @@
+/* The dashboard in the hero: sized in em, so one font-size scales the whole drawing. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .screen {
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    container-type: inline-size;
+    text-align: left;
+  }
+  .shell {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr);
+    height: 100%;
+    font-size: clamp(12.5px, 1.24cqw, 15.5px);
+    line-height: 1.35;
+  }
+  .screen svg:not([viewBox="0 0 100 100"]) {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+  .screen b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  /* Chart colours: four steps of the brand, always in this order */
+  .screen [data-b="0"] {
+    --b: var(--color-brand-800);
+  }
+  .screen [data-b="1"] {
+    --b: var(--color-accent-500);
+  }
+  .screen [data-b="2"] {
+    --b: var(--color-accent-300);
+  }
+  .screen [data-b="3"] {
+    --b: var(--color-accent-200);
+  }
+
+  /* ---------- Window ---------- */
+  .shell-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45em;
+    padding-top: 1em;
+    background: var(--color-surface);
+    color: var(--color-brand-800);
+  }
+  .shell-side > span {
+    display: grid;
+    width: 2.5em;
+    height: 2.5em;
+    flex: none;
+    place-items: center;
+    border-radius: 0.6em;
+    opacity: 0.75;
+  }
+  .shell-side > svg {
+    flex: none;
+    margin-bottom: 0.7em;
+  }
+  .shell-side > span[data-on] {
+    background: var(--color-brand-800);
+    color: #ffffff;
+    opacity: 1;
+  }
+  .shell-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .shell-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8em 1.6em;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .shell-hotel,
+  .shell-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .shell-hotel {
+    color: var(--color-ink);
+  }
+  .shell-quick {
+    padding: 0.5em 0.9em;
+    border-radius: 0.5em;
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .shell-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1em 1.6em;
+  }
+  .shell-head > b {
+    font-size: 1.6em;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .screen .seg {
+    display: inline-flex;
+    padding: 0.2em;
+    border-radius: 0.6em;
+    background: var(--color-surface);
+  }
+  .screen .seg > span {
+    padding: 0.35em 0.85em;
+    border-radius: 0.45em;
+    white-space: nowrap;
+  }
+  .screen .seg > span[data-on] {
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(10 27 48 / 0.16);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .screen .panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.1em 1.3em;
+    border: 1px solid var(--color-line);
+    border-radius: 0.9em;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3em 1em;
+  }
+  .screen .key {
+    display: flex;
+    gap: 1.2em;
+    white-space: nowrap;
+  }
+  .screen .key > span::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    border-radius: 0.2em;
+    background: var(--b);
+  }
+
+  /* ---------- Contents ---------- */
+  .dash {
+    display: grid;
+    flex: 1;
+    grid-template: auto minmax(0, 1fr) / 4fr 7fr;
+    gap: 1em;
+    min-height: 0;
+    padding: 0 1.6em 1.6em;
+  }
+  .dash-totals {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1em;
+  }
+  .dash-totals > span {
+    padding: 0.9em 1.2em;
+    border-radius: 0.9em;
+    background: var(--color-surface);
+  }
+  .dash-totals b {
+    display: block;
+    font-size: 1.85em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .dash-funnel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35em;
+    min-height: 0;
+    padding-top: 1em;
+  }
+  .dash-funnel > span {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    width: 100%;
+    border-radius: 0.6em;
+    background: var(--color-accent-200);
+    color: var(--color-ink);
+  }
+  .dash-funnel > span:nth-child(2) {
+    width: 80%;
+    background: var(--color-accent-300);
+  }
+  .dash-funnel > span:nth-child(3) {
+    width: 60%;
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .dash-funnel > span:nth-child(3) b {
+    color: #ffffff;
+  }
+  .dash-counts {
+    margin-top: 0.8em;
+  }
+  .dash-counts > span {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.42em;
+  }
+  .dash-counts > span + span {
+    border-top: 1px solid var(--color-line);
+  }
+  .dash-bars {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.9em;
+    min-height: 0;
+    padding-top: 1.2em;
+    text-align: center;
+  }
+  .dash-bars > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-height: 0;
+  }
+  .dash-stack {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    gap: 2px;
+    min-height: 0;
+  }
+  .dash-stack > i {
+    background: var(--b);
+  }
+  .dash-stack > i:last-child {
+    border-radius: 0.3em 0.3em 0 0;
+  }
+
+  @container (max-width: 52rem) {
+    .dash-counts {
+      display: none;
+    }
+  }
+  /* Half a year of bars, and a funnel whose last step still holds its label */
+  @container (max-width: 40rem) {
+    .dash {
+      grid-template-columns: 5fr 6fr;
+    }
+    .dash-funnel > span:nth-child(2) {
+      width: 88%;
+    }
+    .dash-funnel > span:nth-child(3) {
+      width: 76%;
+    }
+    .dash-bars {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .dash-bars > span:nth-child(n + 7) {
+      display: none;
+    }
+    .screen .key {
+      gap: 0.6em;
+    }
+    .screen .key > span::before {
+      margin-right: 0.3em;
+    }
+  }
+  /* Narrow windows: no sidebar, two totals, only the funnel */
+  @container (max-width: 34rem) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: clamp(12.5px, 4cqw, 16px);
+    }
+    .shell-side,
+    .dash > .panel:nth-child(3),
+    .dash-totals > span:nth-child(n + 3) {
+      display: none;
+    }
+    .shell-top {
+      padding: 0.75em 1.1em;
+    }
+    .shell-head {
+      padding: 0.8em 1.1em;
+    }
+    .shell-head > b {
+      font-size: 1.35em;
+    }
+    .dash {
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      padding: 0 1.1em 1.1em;
+    }
+    .dash-totals {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6em;
+    }
+    .dash-totals > span {
+      padding: 0.6em 0.9em;
+    }
+    .dash-totals b {
+      font-size: 1.5em;
+    }
+  }
+  @container (max-width: 20rem) {
+    .shell-head > .seg > span:first-child {
+      display: none;
+    }
+  }
+}

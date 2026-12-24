@@ -1,0 +1,81 @@
+/* What the drawn scenes of <Loop> share. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  /* A button with two faces: before and after it is pressed. When its part has its turn, it is
+     pressed and shows what happened. */
+  .press {
+    display: grid;
+    overflow: clip;
+    border-radius: 0.6em;
+    background: var(--color-accent-200);
+    font-weight: 600;
+    color: var(--color-gray-950);
+  }
+  .press > span {
+    display: flex;
+    grid-area: 1 / 1;
+    gap: 0.45em;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5em;
+  }
+  .press > :first-child {
+    z-index: 1;
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .press > :first-child svg {
+    color: inherit;
+  }
+  [data-live] [data-on] .press {
+    animation: press-down 2.4s;
+  }
+  [data-live] [data-on] .press > :first-child {
+    animation: press-done 2.4s forwards;
+  }
+  @keyframes press-down {
+    62%,
+    84% {
+      transform: none;
+    }
+    72% {
+      transform: scale(0.96);
+    }
+  }
+  @keyframes press-done {
+    0%,
+    72% {
+      opacity: 1;
+    }
+    80%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  html[data-still] [data-live] * {
+    animation-play-state: paused !important;
+  }
+  .still-button {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-muted);
+  }
+  .still-button svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  @media (hover: hover) {
+    .still-button:hover {
+      color: var(--color-ink);
+    }
+  }
+  /* Nothing moves then, so there is nothing to pause */
+  @media (prefers-reduced-motion: reduce) {
+    .still-button {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,539 @@
+/* Why hotel sales teams choose INNtelligent CRM: one large card per reason. From laptops up the cards
+   slide over each other like a deck, and stack-cards.tsx shrinks the covered ones. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .why {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  /* The sheets underneath show their upper edge, and keep it when the deck scrolls away */
+  @media (min-height: 38rem) {
+    .why > li {
+      position: sticky;
+      top: calc(var(--spacing-header) + 1rem + var(--i) * 0.75rem);
+      margin-bottom: calc((2 - var(--i)) * 0.75rem);
+    }
+  }
+  .why-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    min-height: clamp(28rem, 100svh - 9.5rem, 35rem);
+    overflow: clip;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-2);
+    transform-origin: 50% 0;
+  }
+  .why-card > [data-shade] {
+    position: absolute;
+    inset: 0;
+    background: var(--color-brand-950);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .why-text {
+    align-self: center;
+    width: min(100%, 33rem);
+    margin-inline: auto;
+    padding: 2rem clamp(1.5rem, 2.6vw, 3.25rem);
+    text-align: center;
+  }
+  .why-text > h3 {
+    font-size: clamp(1.375rem, 1rem + 0.8vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .why-text > p {
+    margin-top: 0.75rem;
+    text-wrap: balance;
+  }
+  .why .arrow-link {
+    margin-top: 0.5rem;
+  }
+  .why-scene {
+    position: relative;
+  }
+
+  /* ---------- 1. People who sell hotels ---------- */
+  .why-people > img {
+    object-fit: cover;
+    object-position: 20% 40%;
+    transform-origin: 0 45%;
+  }
+  .why-people[data-live] > img {
+    animation: why-zoom 14s ease-in-out infinite alternate;
+  }
+  @keyframes why-zoom {
+    to {
+      transform: scale(1.07);
+    }
+  }
+  /* A name badge on its ribbon, as at a trade show. It hangs from the edge of the card. */
+  .badge {
+    position: absolute;
+    top: -0.5em;
+    left: 1.5em;
+    width: 12em;
+    font-size: clamp(0.8125rem, 0.3rem + 0.7vw, 1.125rem);
+    line-height: 1.35;
+    text-align: center;
+    transform-origin: 50% 0;
+    rotate: -2deg;
+    transition: rotate var(--every) ease-in-out;
+  }
+  .why-people[data-step="1"] > .badge {
+    rotate: 2deg;
+  }
+  .badge > i {
+    display: block;
+    width: 7em;
+    height: 8.5em;
+    margin: 0 auto -0.75em;
+    background: var(--color-brand-800);
+    clip-path: polygon(0 0, 16% 0, 50% 82%, 84% 0, 100% 0, 59% 100%, 41% 100%);
+  }
+  .badge > span {
+    display: block;
+    padding: 1.9em 1em 1.3em;
+    border-radius: 1em;
+    background:
+      radial-gradient(2.6em 0.62em at 50% 0.95em, var(--color-gray-300) 40%, transparent 42%),
+      #ffffff;
+    box-shadow: 0 1.25em 2.5em -1em rgb(10 27 48 / 0.55);
+  }
+  .badge b {
+    display: block;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .badge strong {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 2.1em;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-brand-800);
+  }
+
+  /* ---------- 2. Tips for the call ---------- */
+  .why li:nth-child(2) > .why-card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    background: var(--color-accent-200);
+  }
+  .why-tips {
+    order: -1;
+    display: grid;
+    place-items: center;
+    padding: 2rem clamp(1.5rem, 3vw, 4rem);
+  }
+  .call {
+    display: grid;
+    width: min(100%, 33em);
+    font-size: clamp(0.9375rem, 0.45rem + 0.65vw, 1.1875rem);
+    line-height: 1.35;
+    color: var(--color-gray-950);
+  }
+  .call > div {
+    display: grid;
+    grid-area: 1 / 1;
+    gap: 1em;
+  }
+  .call > :not([data-on]) {
+    opacity: 0;
+  }
+  .call-says {
+    display: flex;
+    gap: 0.9em;
+    align-items: center;
+    justify-self: start;
+    padding: 0.8em 1.6em 0.8em 0.8em;
+    border-radius: 1.4em 1.4em 1.4em 0.35em;
+    background: var(--color-brand-800);
+    color: var(--color-brand-100);
+  }
+  .call-says b {
+    display: block;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .call-says i {
+    display: grid;
+    place-items: center;
+    width: 3em;
+    height: 3em;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-accent-300);
+    color: var(--color-brand-950);
+  }
+  .call-says svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .call-tip {
+    display: grid;
+    justify-self: end;
+    width: min(100%, 27em);
+    padding: 1.3em 1.5em 0.8em;
+    border-radius: 1.4em 1.4em 0.35em 1.4em;
+    background: #ffffff;
+    box-shadow: 0 1.5em 2.5em -1.5em rgb(9 35 65 / 0.45);
+  }
+  .call-tip > b {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    color: var(--color-accent-700);
+  }
+  .call-tip > b svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .call-tip > span {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    min-height: 3em;
+    padding-block: 0.4em;
+    border-top: 1px solid var(--color-line);
+    font-size: 1.05em;
+    font-weight: 500;
+  }
+  .call-tip i {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.55em;
+    height: 1.55em;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--color-accent-300);
+    color: #ffffff;
+  }
+  .call-tip i::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-accent-600);
+    content: "";
+  }
+  .call-tip i svg {
+    position: relative;
+    width: 0.95em;
+    height: 0.95em;
+    stroke-width: 3;
+  }
+  /* The next caller: the bubble comes from the left, the tips from below, then tick by tick */
+  .why-tips[data-live] .call > div {
+    transition: opacity 0.35s;
+  }
+  .why-tips[data-live] .call > [data-on] {
+    transition: opacity 0.4s 0.3s;
+  }
+  .why-tips[data-live] .call > div > span {
+    transition: translate 0s 0.4s;
+  }
+  .why-tips[data-live] .call > [data-on] > span {
+    transition: translate 0.9s 0.3s var(--ease-out-expo);
+  }
+  .why-tips[data-live] .call > :not([data-on]) > .call-says {
+    translate: -2.5em 0;
+  }
+  .why-tips[data-live] .call > :not([data-on]) > .call-tip {
+    translate: 0 2em;
+  }
+  .why-tips[data-live] [data-on] .call-says svg {
+    animation: why-ring 0.5s 0.5s 3;
+  }
+  .why-tips[data-live] [data-on] .call-tip i::before,
+  .why-tips[data-live] [data-on] .call-tip i svg {
+    animation: why-tick 0.45s calc(1.5s + var(--n) * 0.9s) var(--ease-out-expo) backwards;
+  }
+  @keyframes why-ring {
+    25% {
+      transform: rotate(-14deg);
+    }
+    75% {
+      transform: rotate(14deg);
+    }
+  }
+  @keyframes why-tick {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+  .why figure {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-brand-800) 22%, transparent);
+  }
+  .why blockquote {
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  .why figcaption {
+    margin-top: 0.4rem;
+  }
+  .why figcaption b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* ---------- 3. The price stays the same, whoever joins ---------- */
+  .why li:nth-child(3) > .why-card {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .why li:nth-child(3) .why-text {
+    width: min(100%, 44rem);
+    padding-bottom: 0;
+  }
+  .why-price {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding-top: clamp(1rem, 3svh, 2rem);
+    color: var(--color-copy);
+  }
+  .price-tags,
+  .price-users {
+    z-index: 1;
+    grid-area: 1 / 1;
+  }
+  .price-tags {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(15rem, 25vw, 26rem);
+    text-align: center;
+  }
+  /* From one price to the other, behind the number of users */
+  .price-tags::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(13rem, 21vw, 22rem);
+    border-top: 1px solid var(--color-line);
+    translate: -50% 0;
+    content: "";
+  }
+  .price-tags b {
+    display: block;
+    font-size: clamp(4rem, 7vw, 8rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+  .price-users {
+    display: grid;
+    align-self: center;
+    padding: 0.7em 1.3em 0.7em 1.1em;
+    border-radius: 9em;
+    background: #ffffff;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-brand-800);
+  }
+  /* One number at a time: the old one is gone before the next one rises */
+  .price-users > span {
+    display: flex;
+    grid-area: 1 / 1;
+    gap: 0.6em;
+    align-items: center;
+    justify-content: center;
+    transition:
+      opacity 0.25s 0.14s,
+      translate 0.55s 0.12s var(--ease-out-expo);
+  }
+  .price-users > :not([data-on]) {
+    opacity: 0;
+    translate: 0 0.5em;
+    transition:
+      opacity 0.12s,
+      translate 0s 0.12s;
+  }
+  .price-users svg {
+    width: 1.25em;
+    height: 1.25em;
+    color: var(--color-accent-600);
+  }
+  .crowd {
+    --step: 4;
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 10em;
+    overflow: clip;
+    font-size: min(max(1.65vw, 1.35rem), 2.9svh, 1.75rem);
+  }
+  .crowd > span {
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: calc(var(--back) * 2.15em);
+  }
+  .crowd > :nth-child(1) {
+    --back: 2;
+  }
+  .crowd > :nth-child(2) {
+    --back: 1;
+  }
+  .crowd > :nth-child(3) {
+    --back: 0;
+  }
+  .crowd i {
+    position: relative;
+    flex: none;
+    width: 5em;
+    height: 4.4em;
+    color: var(--color-brand-700);
+    translate: 0 calc((1 - clamp(0, var(--step) - var(--g) + 1, 1)) * 10em);
+    transition: translate 0.7s calc(var(--n) * 22ms) var(--ease-out-expo);
+  }
+  .crowd i::before,
+  .crowd i::after {
+    position: absolute;
+    box-shadow: 0 0 0 0.16em var(--color-canvas);
+    background: currentColor;
+    content: "";
+  }
+  .crowd i::before {
+    top: 0;
+    left: 50%;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    translate: -50% 0;
+  }
+  .crowd i::after {
+    inset: 2.2em 0.4em calc(var(--back) * -2.15em);
+    border-radius: 1.9em 1.9em 0 0;
+  }
+  .crowd > :nth-child(1) i {
+    color: var(--color-brand-800);
+  }
+  .crowd > :nth-child(1) i:nth-child(3n) {
+    color: var(--color-brand-700);
+  }
+  .crowd > :nth-child(2) i:nth-child(3n + 1) {
+    color: var(--color-accent-600);
+  }
+  .crowd > :nth-child(2) i:nth-child(3n) {
+    color: var(--color-brand-600);
+  }
+  .crowd > :nth-child(3) i {
+    color: var(--color-accent-500);
+  }
+  .crowd > :nth-child(3) i:nth-child(3n + 1) {
+    color: var(--color-accent-400);
+  }
+  .crowd > :nth-child(3) i:nth-child(3n) {
+    color: var(--color-brand-600);
+  }
+  .crowd > :nth-child(3) i[data-first]:nth-child(n) {
+    color: #ffffff;
+  }
+  .why-price[data-live][data-step="0"] .crowd {
+    --step: 0;
+  }
+  /* Everyone else leaves, the ends of the rows first */
+  .why-price[data-live][data-step="0"] .crowd i {
+    transition-delay: calc((34 - var(--n)) * 12ms);
+    transition-timing-function: ease-in;
+    transition-duration: 0.45s;
+  }
+  .why-price[data-live][data-step="1"] .crowd {
+    --step: 1;
+  }
+  .why-price[data-live][data-step="2"] .crowd {
+    --step: 2;
+  }
+  .why-price[data-live][data-step="3"] .crowd {
+    --step: 3;
+  }
+
+  /* Tablets: no deck, the picture under the text */
+  @media (max-width: 1023px) {
+    .why > li {
+      position: static;
+      margin-bottom: 0;
+    }
+    .why-card,
+    .why li:nth-child(2) > .why-card {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+    .why-people {
+      aspect-ratio: 16 / 10;
+    }
+    .why-tips {
+      order: 0;
+      padding-top: 0;
+    }
+    .why-price {
+      min-height: 24rem;
+    }
+  }
+  /* Phones: the wall in the photo stays free for the badge, the number of users under the prices */
+  @media (max-width: 767px) {
+    .why-people {
+      aspect-ratio: 4 / 3;
+    }
+    .why-people > img {
+      object-position: 0 40%;
+    }
+    .badge {
+      left: 0.75em;
+    }
+    .why-price {
+      row-gap: 1.25rem;
+      min-height: 27rem;
+    }
+    .price-tags {
+      gap: 1.5rem;
+    }
+    .price-tags::before {
+      content: none;
+    }
+    .price-users {
+      grid-area: 2 / 1;
+    }
+  }
+  @media (max-width: 480px) {
+    .why-people {
+      aspect-ratio: 5 / 6;
+    }
+    .badge {
+      font-size: 0.75rem;
+    }
+    .price-tags {
+      gap: 1rem;
+    }
+    .price-tags b {
+      font-size: 3.25rem;
+    }
+  }
+  @media (max-width: 389px) {
+    .badge {
+      left: 0.4em;
+      width: 10.5em;
+    }
+    .price-tags {
+      font-size: 0.875rem;
+    }
+  }
+}

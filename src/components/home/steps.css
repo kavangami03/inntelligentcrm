@@ -1,0 +1,270 @@
+/* How to get started: a calendar, a 30-day dial and a plan switch on one path. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .steps {
+    --art: 15.5rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 90rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  /* The path runs behind the drawings, which cover it with their own ground */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--art) / 2);
+    right: calc(100% / 6);
+    left: calc(100% / 6);
+    border-top: 2px dashed var(--color-accent-300);
+  }
+  .steps > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    container-type: inline-size;
+  }
+  .step-art {
+    display: grid;
+    height: var(--art);
+    place-items: center;
+    padding-inline: clamp(0.5rem, 6cqw, 1.75rem);
+    background: var(--color-canvas);
+    font-size: clamp(12px, 5.2cqw, 15px);
+    line-height: 1.35;
+  }
+  .step-art svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .steps h3 {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: clamp(1rem, 0.8rem + 0.6vw, 1.5rem);
+  }
+  .steps h3 > span {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--color-on-primary);
+  }
+  .steps p {
+    max-width: 23rem;
+    margin-top: 0.4rem;
+    padding-inline: 0.75rem;
+    text-wrap: balance;
+  }
+
+  .step-card {
+    position: relative;
+    border-radius: 1.2em;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1.5em 2.75em -1.5em rgb(10 27 48 / 0.45);
+  }
+
+  /* ---------- 1. Calendar ---------- */
+  .step-month {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7em 1em;
+    border-radius: 1.2em 1.2em 0 0;
+    background: var(--color-brand-800);
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .step-days {
+    display: grid;
+    grid-template-columns: repeat(7, 2.1em);
+    justify-items: center;
+    padding: 0.65em 0.75em 0.8em;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-days > * {
+    display: grid;
+    width: 1.95em;
+    height: 1.95em;
+    place-items: center;
+  }
+  .step-days > b {
+    font-size: max(12px, 0.85em);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  /* The 1st is a Monday */
+  .step-days > b + span {
+    grid-column-start: 2;
+  }
+  .step-days > [data-on] {
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-weight: 600;
+    color: var(--color-brand-900);
+  }
+  .step-time {
+    position: absolute;
+    right: -1.1em;
+    bottom: -0.35em;
+    display: flex;
+    gap: 0.45em;
+    align-items: center;
+    padding: 0.65em 1.1em;
+    border-radius: 0.85em;
+    background: var(--color-brand-800);
+    box-shadow: 0 0.9em 1.8em -0.6em rgb(10 27 48 / 0.55);
+    font-weight: 600;
+    white-space: nowrap;
+    color: #ffffff;
+  }
+
+  /* ---------- 2. Dial of 30 days ---------- */
+  .step-dial {
+    position: relative;
+    display: grid;
+    width: 15.4em;
+    height: 15.4em;
+    place-items: center;
+  }
+  .step-dial > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--color-brand-800);
+  }
+  .step-dial > span {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .step-dial b {
+    display: block;
+    font-size: 4em;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: var(--color-brand-800);
+  }
+
+  /* ---------- 3. Plan switch ---------- */
+  .step-plan {
+    width: 16.5em;
+    padding: 1em;
+    text-align: left;
+  }
+  .step-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.25em;
+    border-radius: 0.85em;
+    background: var(--color-surface);
+    font-weight: 600;
+    text-align: center;
+  }
+  .step-switch > span {
+    padding: 0.5em 0;
+    border-radius: 0.65em;
+  }
+  .step-switch > [data-on] {
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .step-hotel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7em 0.15em;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .step-hotel > i,
+  .step-team > i {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-brand-900);
+  }
+  .step-hotel > i {
+    width: 1.6em;
+    height: 1.6em;
+  }
+  .step-hotel svg {
+    width: 0.95em;
+    height: 0.95em;
+    stroke-width: 3;
+  }
+  .step-team {
+    display: flex;
+    align-items: center;
+    padding-top: 0.8em;
+  }
+  .step-team > i {
+    width: 2.4em;
+    height: 2.4em;
+    margin-right: -0.3em;
+    border: 2px solid #ffffff;
+    font-size: max(12px, 0.85em);
+  }
+  .step-team > i:last-child {
+    margin: 0 0 0 auto;
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+
+  @media (max-width: 991px) {
+    .steps::before {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .steps {
+      --art: 14.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+    .step-art {
+      font-size: 14px;
+    }
+  }
+
+  /* The days light up one after the other, the time and the team join in */
+  @media (prefers-reduced-motion: no-preference) {
+    .step-dial rect {
+      transition: opacity 0.3s linear calc(var(--i) * 0.035s + 0.2s);
+    }
+    .step-time {
+      transition: scale 0.6s var(--ease-out-expo) 0.35s;
+    }
+    .step-team > i {
+      transition: translate 0.7s var(--ease-out-expo) 0.35s;
+    }
+    .step-art[data-wait] rect {
+      opacity: 0.16;
+      transition: none;
+    }
+    .step-art[data-wait] .step-time {
+      scale: 0.7;
+      transition: none;
+    }
+    .step-art[data-wait] .step-team > i:not(:first-child, :last-child) {
+      translate: calc(var(--i) * -2.1em) 0;
+      transition: none;
+    }
+  }
+}

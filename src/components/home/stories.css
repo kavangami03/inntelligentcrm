@@ -1,0 +1,80 @@
+/* What hotel sales leaders say: one large quote leads, the others stand beside and below it. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .stories {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--spacing-grid);
+  }
+  .stories > li {
+    grid-column: span 5;
+  }
+  .stories > li:first-child {
+    grid-row: span 2;
+    grid-column: span 7;
+  }
+  .stories > li:nth-child(n + 4) {
+    grid-column: span 6;
+  }
+  .stories figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.5rem, 1rem + 1.8vw, 3rem);
+    border-radius: calc(var(--radius-card) * 1.2);
+    background: var(--color-canvas);
+  }
+  .stories > li:is(:nth-child(2), :nth-child(5)) > figure {
+    background: var(--color-accent-200);
+  }
+  .stories blockquote {
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+    color: var(--color-ink);
+  }
+  .stories figcaption {
+    margin-top: auto;
+    padding-top: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--color-gray-700);
+  }
+  .stories b {
+    display: block;
+    font-size: var(--text-h5);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .stories > li:first-child > figure {
+    padding: clamp(1.5rem, 0.7rem + 3vw, 4rem);
+    background: var(--color-canvas);
+  }
+  .stories > li:first-child svg {
+    width: clamp(3rem, 4.4vw, 5.25rem);
+    height: auto;
+    margin: -0.5rem 0 clamp(0.75rem, 1.6vw, 1.75rem) -0.35rem;
+    fill: var(--color-accent-300);
+    stroke: none;
+  }
+  .stories > li:first-child blockquote {
+    font-size: clamp(1.375rem, 1rem + 1.35vw, 2.5rem);
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+  }
+  .stories > li:first-child figcaption {
+    padding-top: clamp(1.75rem, 1rem + 2vw, 3rem);
+    font-size: var(--text-body);
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 991px) {
+    .stories > li:is(:first-child, :nth-child(n)) {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+  }
+}

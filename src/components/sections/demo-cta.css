@@ -1,0 +1,560 @@
+/* Closing call to action on every page: the copy beside a demo call. The call is sized in em, so one
+   font-size scales it. Everything outside [data-live] is a finished picture. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+
+/* The seconds of the clock on the call */
+@property --sec {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 4;
+}
+
+@layer components {
+  .demo {
+    padding-block: clamp(2rem, 1.25rem + 2.2vw, 3.75rem) var(--spacing-section);
+  }
+  .demo-card {
+    --edge: clamp(0.75rem, 0.2rem + 2.4vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    border-radius: calc(var(--radius-card) * 1.2);
+    background: var(--color-accent-200);
+  }
+  .demo-text {
+    align-self: center;
+    padding: clamp(2.25rem, 1.6rem + 3vw, 5rem) clamp(1.25rem, 0.3rem + 3.4vw, 4.5rem);
+    text-align: center;
+  }
+  .demo-text > p {
+    max-width: 32rem;
+    margin: 1rem auto 0;
+    font-size: var(--text-lead);
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  /* What the question is about, marked in the white of the shared screen */
+  .demo-text > p > b {
+    margin-inline: -0.2em -0.1em;
+    padding: 0.12em 0.1em 0.12em 0.2em;
+    border-radius: 0.3em;
+    font-weight: 600;
+    color: var(--color-ink);
+    transition: background-color 0.4s;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .demo-card[data-live] .demo-text > p > [data-on] {
+    background-color: #ffffff;
+  }
+  .demo-text > .actions {
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(1.5rem, 1.3rem + 0.8vw, 2.25rem);
+  }
+  .demo-text a:not(.rounded-btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .demo-text a:not(.rounded-btn):hover {
+      text-decoration: underline;
+    }
+  }
+  .demo-text > .demo-mail {
+    margin-top: 0.5rem;
+    font-size: var(--text-small);
+  }
+
+  /* ---------- The window: taller than the panel it stands in ---------- */
+  .demo-call {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    margin: calc(clamp(2rem, 1.2rem + 2.6vw, 4.25rem) * -1) var(--edge) 0 0;
+    container-type: inline-size;
+  }
+  .demo-call > .still-button {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-block: 0.25rem;
+    font-size: var(--text-small);
+    color: var(--color-copy);
+  }
+  .meet {
+    display: grid;
+    grid-template-rows: auto minmax(24.5em, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 11.5em;
+    gap: 0.75em;
+    padding: 0.9em 1em 1em;
+    border-radius: 1.5em;
+    background: var(--color-brand-950);
+    box-shadow: 0 2.5em 4em -2.25em rgb(9 35 65 / 0.6);
+    font-size: clamp(0.75rem, 2.1cqw, 1.125rem);
+    line-height: 1.35;
+    text-align: left;
+    color: #ffffff;
+  }
+  .meet svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+  }
+  .meet b {
+    font-weight: 600;
+  }
+  .meet i {
+    font-style: normal;
+  }
+  .meet-top {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-inline: 0.4em;
+  }
+  .meet-top > b {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+  }
+  .meet-top > b::before {
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: var(--color-accent-400);
+    content: "";
+  }
+  .demo-card[data-live] .meet-top > b::before {
+    animation: meet-blink 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes meet-blink {
+    to {
+      opacity: 0.25;
+    }
+  }
+  .meet-time::before {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent-200);
+    content: "12:" counter(sec, decimal-leading-zero);
+    counter-reset: sec var(--sec);
+  }
+  .demo-card[data-live] .meet-time::before {
+    animation: meet-clock 60s -4s steps(60) infinite;
+  }
+  @keyframes meet-clock {
+    from {
+      --sec: 0;
+    }
+    to {
+      --sec: 60;
+    }
+  }
+
+  /* ---------- The two people ---------- */
+  .meet-people {
+    display: grid;
+    gap: 0.75em;
+  }
+  .meet-person {
+    position: relative;
+    overflow: clip;
+    border-radius: 0.9em;
+  }
+  .meet-person > img {
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  /* The frame of whoever speaks, with the sound of the voice */
+  .meet-person > i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 0.22em var(--color-accent-300);
+    opacity: 0;
+  }
+  .meet-person > i[data-on][data-speaks="answers"] {
+    opacity: 1;
+  }
+  .demo-card[data-live] .meet-person > i[data-on] {
+    animation: meet-asks var(--every) both;
+  }
+  .demo-card[data-live] .meet-person > i[data-on][data-speaks="answers"] {
+    animation-name: meet-answers;
+  }
+  @keyframes meet-asks {
+    0%,
+    17% {
+      opacity: 1;
+    }
+    21%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes meet-answers {
+    0%,
+    19% {
+      opacity: 0;
+    }
+    23%,
+    92% {
+      opacity: 1;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .meet-person > i::before {
+    position: absolute;
+    bottom: 0.6em;
+    left: 0.6em;
+    width: 1.95em;
+    height: 1.75em;
+    border-radius: 0.5em;
+    background: rgb(9 35 65 / 0.75);
+    content: "";
+  }
+  .meet-person s {
+    position: absolute;
+    bottom: 0.9em;
+    left: calc(1em + var(--bar, 0) * 0.45em);
+    width: 0.25em;
+    height: 1.1em;
+    border-radius: 1em;
+    background: #ffffff;
+    transform-origin: 50% 100%;
+  }
+  .meet-person s:nth-child(2) {
+    --bar: 1;
+  }
+  .meet-person s:nth-child(3) {
+    --bar: 2;
+  }
+  .demo-card[data-live] .meet-person s {
+    animation: meet-voice 0.42s calc(var(--bar, 0) * -0.27s) ease-in-out infinite alternate;
+  }
+  @keyframes meet-voice {
+    to {
+      transform: scaleY(0.25);
+    }
+  }
+
+  /* ---------- Question and buttons ---------- */
+  .meet-ask {
+    display: flex;
+    gap: 0.7em;
+    align-items: center;
+    padding-left: 0.4em;
+    color: var(--color-accent-300);
+  }
+  .meet-ask > span {
+    display: grid;
+    font-size: 1.25em;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .meet-ask b {
+    grid-area: 1 / 1;
+    transition: opacity 0.25s;
+  }
+  .meet-ask b:not([data-on]) {
+    opacity: 0;
+  }
+  .demo-card[data-live] .meet-ask b[data-on] {
+    transition:
+      opacity 0.35s 0.15s,
+      translate 0.6s 0.15s var(--ease-out-expo);
+  }
+  .demo-card[data-live] .meet-ask b:not([data-on]) {
+    translate: 0 0.7em;
+  }
+  .meet-controls {
+    display: flex;
+    justify-content: space-between;
+  }
+  .meet-controls > i {
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background: var(--color-brand-900);
+  }
+  .meet-controls > :nth-child(3) {
+    background: var(--color-accent-300);
+    color: var(--color-brand-950);
+  }
+  .meet-controls > :nth-child(4) {
+    background: var(--color-danger);
+  }
+
+  /* ---------- The shared screen ---------- */
+  .meet-screen {
+    position: relative;
+    overflow: clip;
+    border-radius: 0.9em;
+    background: #ffffff;
+    container-type: size;
+    color: var(--color-copy);
+  }
+  .meet-screen b {
+    color: var(--color-gray-950);
+  }
+  .meet-answer {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1em;
+    padding: 1.1em 1.3em 1.2em;
+  }
+  .meet-answer:not([data-on]) {
+    opacity: 0;
+  }
+  .meet-title {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    color: var(--color-accent-600);
+  }
+  .meet-title > b {
+    font-size: 1.2em;
+    letter-spacing: -0.015em;
+  }
+  .meet-title > span {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    margin-left: auto;
+    padding: 0.4em 0.95em 0.4em 0.7em;
+    border-radius: 9em;
+    background: var(--color-brand-800);
+    font-weight: 600;
+    white-space: nowrap;
+    color: #ffffff;
+  }
+  /* Team */
+  .meet-users {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55em;
+  }
+  .meet-users > span {
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
+    padding-inline: 0.65em 0.75em;
+    border-radius: 0.8em;
+    background: var(--color-surface);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-gray-950);
+  }
+  .meet-users i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: var(--color-brand-800);
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .meet-users > :nth-child(3n + 2) i {
+    background: var(--color-accent-600);
+  }
+  .meet-users > :nth-child(3n) i {
+    background: var(--color-brand-600);
+  }
+  .meet-users > span > svg {
+    margin-left: auto;
+    color: var(--color-accent-600);
+  }
+  .meet-users > .meet-add {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--color-accent-300);
+    font-weight: 600;
+    color: var(--color-brand-800);
+  }
+  .meet-users > .meet-add i {
+    background: var(--color-accent-200);
+    color: var(--color-brand-800);
+  }
+  /* Hotels */
+  .meet-hotels {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .meet-hotels > span {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 38%;
+    gap: 0.9em;
+    align-items: center;
+    border-top: 1px solid var(--color-line);
+  }
+  .meet-hotels i {
+    display: grid;
+    place-items: center;
+    width: 3em;
+    height: 3em;
+    border-radius: 0.8em;
+    background: var(--color-accent-100);
+    color: var(--color-brand-800);
+  }
+  .meet-hotels > span > :nth-child(2) > b {
+    display: block;
+    font-size: 1.1em;
+  }
+  .meet-hotels s {
+    display: block;
+    height: 0.6em;
+    margin-top: 0.45em;
+    overflow: clip;
+    border-radius: 1em;
+    background: var(--color-surface-2);
+  }
+  .meet-hotels s::before {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent-500);
+    transform: translateX(calc((var(--v) - 1) * 100%));
+    content: "";
+  }
+  /* Report */
+  .meet-answer:has(.meet-bars) {
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .meet-totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6em;
+  }
+  .meet-totals > span {
+    padding: 0.6em 0.9em;
+    border-radius: 0.8em;
+    background: var(--color-surface);
+  }
+  .meet-totals b {
+    display: block;
+    font-size: 1.35em;
+    letter-spacing: -0.02em;
+  }
+  .meet-bars {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1em;
+    text-align: center;
+  }
+  .meet-bars > span {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.3em;
+    align-items: end;
+  }
+  .meet-bars s {
+    display: block;
+    border-radius: 0.4em 0.4em 0 0;
+    background: var(--color-accent-300);
+    transform-origin: 50% 100%;
+  }
+  .meet-bars > :last-child s {
+    background: var(--color-brand-800);
+  }
+
+  /* First the question, then the presenter points at the answer while it fills in */
+  .demo-card[data-live] .meet-answer {
+    transition: opacity 0.25s 1s;
+  }
+  .demo-card[data-live] .meet-answer[data-on] {
+    transition: opacity 0.35s 1.15s;
+  }
+  .demo-card[data-live] [data-on] > :is(.meet-users, .meet-hotels, .meet-totals) > * {
+    animation: meet-in 0.6s calc(1.25s + var(--n) * 0.14s) var(--ease-out-expo) backwards;
+  }
+  .demo-card[data-live] [data-on] > .meet-title > span {
+    animation: meet-in 0.6s 2.6s var(--ease-out-expo) backwards;
+  }
+  .demo-card[data-live] [data-on] > .meet-hotels s::before {
+    animation: meet-fill 1.1s calc(1.5s + var(--n) * 0.14s) var(--ease-out-expo) backwards;
+  }
+  .demo-card[data-live] [data-on] > .meet-bars s {
+    animation: meet-rise 0.9s calc(1.5s + var(--n) * 0.1s) var(--ease-out-expo) backwards;
+  }
+  @keyframes meet-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.8em) scale(0.96);
+    }
+  }
+  @keyframes meet-fill {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes meet-rise {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  .meet .meet-pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.9em;
+    height: 1.9em;
+    fill: var(--color-brand-950);
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    translate: 84cqw 88cqh;
+    transition: translate 1.1s 1.5s ease-in-out;
+  }
+  .demo-card[data-step="1"] .meet-pointer {
+    translate: 88cqw 78cqh;
+  }
+  .demo-card[data-step="2"] .meet-pointer {
+    translate: 90cqw 12cqh;
+  }
+
+  @media (max-width: 1023px) {
+    .demo-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo-text {
+      padding-bottom: 2rem;
+    }
+    .demo-call {
+      margin: 0 var(--edge);
+    }
+  }
+  @media (max-width: 767px) {
+    .meet {
+      grid-template-rows: auto 24.5em;
+      grid-template-columns: minmax(0, 1fr);
+      font-size: clamp(0.75rem, 3.7cqw, 1.125rem);
+    }
+    .meet-people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-row: 4;
+      height: 10em;
+    }
+    .meet-controls {
+      display: none;
+    }
+    .meet-users > span > svg {
+      display: none;
+    }
+  }
+  @media (max-width: 389px) {
+    .meet-totals > span {
+      padding-inline: 0.45em;
+    }
+    .meet-totals b {
+      font-size: 1.1em;
+    }
+  }
+}

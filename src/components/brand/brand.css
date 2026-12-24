@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Shared parts: links, section headings, closing panel, header menu.
+   ========================================================================== */
+
+/* ---------- Text link ---------- */
+/* One underline on the link itself, so its words always react together. */
+.arrow-link {
+  --tap: 2.75rem;
+  display: inline-block;
+  padding-block: calc((var(--tap) - 1lh) / 2);
+  font-weight: 600;
+  text-wrap: balance;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.3em;
+  color: var(--color-link);
+  transition: text-decoration-color 0.25s;
+}
+.arrow-link svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  vertical-align: -0.18em;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .arrow-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .arrow-link:hover svg {
+    transform: translateX(0.25em);
+  }
+}
+
+/* ---------- Headings ---------- */
+.headline {
+  text-align: center;
+}
+.headline > span {
+  display: block;
+}
+.section-head {
+  max-width: 50rem;
+  margin: 0 auto var(--spacing-stack);
+  text-align: center;
+}
+.section-head > p {
+  max-width: 44rem;
+  margin: clamp(0.75rem, 0.65rem + 0.4vw, 1.125rem) auto 0;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  text-wrap: balance;
+}
+/* The link or button that closes a section */
+.section-end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2rem;
+  margin-top: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  text-align: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+@media (max-width: 767px) {
+  .headline > span {
+    display: inline;
+  }
+}
+
+/* ---------- Coloured panel inside the page width ---------- */
+.inset {
+  overflow: clip;
+  border-radius: calc(var(--radius-card) * 1.2);
+}
+
+/* ---------- Top bar ---------- */
+.top-bar {
+  padding-block: 0.25rem;
+  background: var(--color-surface-2);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-ink);
+}
+.top-bar .arrow-link {
+  --tap: 2.25rem;
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile menu ---------- */
+@media (max-width: 1199px) {
+  .top-bar .arrow-link {
+    --tap: 2.75rem;
+  }
+}
+.menu-toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  place-items: center;
+  color: var(--color-ink);
+}
+.menu-toggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-origin: 14px 14px;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.menu-toggle[aria-expanded="true"] path:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] path:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+.menu-panel {
+  position: fixed;
+  inset: var(--menu-top, var(--spacing-header)) 0 0; /* set on opening: the top bar may be above */
+  z-index: 1;
+  visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-canvas);
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease-out-expo),
+    visibility 0s 0.25s;
+}
+.menu-panel[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}

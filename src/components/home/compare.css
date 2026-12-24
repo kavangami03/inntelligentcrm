@@ -1,0 +1,132 @@
+/* Compare: copy beside a sketch of the comparison sheet. Our own column stands out from it. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 0.5rem + 4vw, 5rem);
+    align-items: center;
+    padding: clamp(2rem, 1.2rem + 3.4vw, 5rem) clamp(1.25rem, 0.2rem + 4vw, 5rem);
+    text-align: center;
+  }
+  .compare p {
+    max-width: 36rem;
+    margin: 1rem auto 0.75rem;
+    text-wrap: balance;
+  }
+  .compare-sheet {
+    --label: 25%;
+    --own: 26%;
+    position: relative;
+    container-type: inline-size;
+    border-radius: 1.2em;
+    background: var(--color-canvas);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1.75em 3em -1.75em rgb(10 27 48 / 0.35);
+    font-size: clamp(0.8125rem, 0.7rem + 0.3vw, 0.9375rem);
+    line-height: 1.35;
+  }
+  .compare-own {
+    position: absolute;
+    top: -1em;
+    bottom: 3em;
+    left: var(--label);
+    width: var(--own);
+    border-radius: 1.2em;
+    background: var(--color-brand-800);
+    box-shadow: 0 1.25em 2.5em -1em rgb(10 27 48 / 0.6);
+  }
+  .compare-sheet > span {
+    display: grid;
+    grid-template-columns: var(--label) var(--own) repeat(2, minmax(0, 1fr));
+    align-items: center;
+    min-height: 3.6em;
+    border-top: 1px solid var(--color-line);
+    text-align: left;
+  }
+  .compare-sheet > .compare-head {
+    border-top: 0;
+    border-radius: 1.2em 1.2em 0 0;
+    background: var(--color-surface-2);
+  }
+  .compare-sheet :is(b, i) {
+    position: relative; /* above the raised column */
+    margin-inline: 1.4em 0.5em;
+  }
+  .compare-sheet b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .compare-sheet i {
+    width: var(--w);
+    height: 0.6em;
+    border-radius: 9em;
+    background: var(--color-surface-2);
+  }
+  .compare-sheet i:nth-of-type(1) {
+    background: var(--color-accent-300);
+  }
+  .compare-head > b:nth-of-type(1) {
+    color: #ffffff;
+  }
+  .compare-sheet > .compare-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 1.5em;
+    padding: 0.75em 1.4em;
+  }
+  .compare-foot > span {
+    display: inline-flex;
+    gap: 0.4em;
+    align-items: center;
+  }
+  .compare-sheet svg {
+    width: 1.15em;
+    height: 1.15em;
+    color: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .compare-sheet i {
+      transition: transform 1s var(--ease-out-expo) 0.15s;
+      transform-origin: left;
+    }
+    .compare-sheet[data-wait] i {
+      transform: scaleX(0);
+      transition: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    .compare {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @container (max-width: 27rem) {
+    .compare-sheet > span {
+      grid-template-columns: 6.4em 8.2em minmax(0, 1fr);
+    }
+    .compare-own {
+      left: 6.4em;
+      width: 8.2em;
+    }
+    .compare-sheet :is(b, i) {
+      margin-left: 1em;
+    }
+    .compare-sheet > .compare-foot {
+      padding-inline: 1em;
+    }
+    .compare-sheet > :not(.compare-foot) > :last-child {
+      display: none;
+    }
+  }
+  @container (max-width: 17rem) {
+    .compare-sheet > :is(span, .compare-own) {
+      font-size: 12px;
+    }
+    .compare-sheet > .compare-foot {
+      flex-wrap: nowrap;
+      gap: 1em;
+    }
+  }
+}

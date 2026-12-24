@@ -1,0 +1,364 @@
+/* Find the right fit: one wide picture, four kinds of hotel on a panel over its lower edge. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .fit {
+    --inset: clamp(1rem, 0.2rem + 2.4vw, 3rem);
+    --over: clamp(5rem, 3.4rem + 3.6vw, 7.5rem);
+    --columns: 4;
+    display: grid;
+    grid-template-rows: clamp(23rem, 15rem + 14vw, 30.5rem) var(--over) auto;
+    grid-template-columns: var(--inset) repeat(var(--columns), minmax(0, 1fr)) var(--inset);
+  }
+  .fit > li {
+    display: contents;
+  }
+  /* The panel behind the four texts */
+  .fit::after {
+    z-index: 1;
+    grid-area: 2 / 2 / 4 / -2;
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 2rem 3.5rem -2rem rgb(10 27 48 / 0.35);
+    content: "";
+  }
+
+  /* ---------- The picture ---------- */
+  .fit-scene {
+    position: relative;
+    grid-area: 1 / 1 / 3 / -1;
+    overflow: clip;
+    border-radius: calc(var(--radius-card) * 1.2);
+    background: var(--color-surface-2);
+    visibility: hidden;
+    opacity: 0;
+  }
+  [data-on] > .fit-scene {
+    visibility: visible;
+    opacity: 1;
+  }
+  .fit-scene img {
+    object-fit: cover;
+  }
+
+  /* ---------- A piece of the product, above its text ---------- */
+  .fit-snippet {
+    --wide: 20.5em;
+    --column: calc((100% - 2 * var(--inset)) / var(--columns));
+    position: absolute;
+    bottom: calc(var(--over) + 1.5rem);
+    left: calc(var(--inset) + var(--column) * (var(--at) + 0.5) - var(--wide) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6em;
+    width: var(--wide);
+    padding: 1.1em 1.15em 1.15em;
+    border-radius: 1.1em;
+    background: #ffffff;
+    box-shadow: 0 1.5em 3em -1em rgb(10 27 48 / 0.55);
+    font-size: clamp(14px, 0.35rem + 0.65vw, 18px);
+    line-height: 1.4;
+    color: var(--color-gray-600);
+  }
+  .fit > :nth-child(1) {
+    --at: 0;
+  }
+  .fit > :nth-child(2) {
+    --at: 1;
+  }
+  .fit > :nth-child(3) {
+    --at: 2;
+  }
+  .fit > :nth-child(4) {
+    --at: 3;
+  }
+  .fit-snippet b {
+    padding-bottom: 0.1em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-gray-950);
+  }
+  .fit-row {
+    display: flex;
+    gap: 0.65em;
+    align-items: center;
+    min-height: 2.9em;
+    padding-inline: 0.8em;
+    border-radius: 0.75em;
+    background: var(--color-surface);
+    white-space: nowrap;
+  }
+  .fit-row > span {
+    flex: 1;
+    font-weight: 500;
+    color: var(--color-gray-950);
+  }
+  .fit-row em {
+    font-size: max(12px, 0.9em);
+    font-style: normal;
+  }
+  .fit-snippet svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex: none;
+    color: var(--color-primary);
+  }
+  .fit-tick {
+    display: grid;
+    width: 1.5em;
+    height: 1.5em;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+  .fit-snippet .fit-tick svg {
+    width: 0.95em;
+    stroke-width: 3;
+    color: #ffffff;
+  }
+  .fit-snippet .press {
+    border-radius: 0.75em;
+  }
+  .fit-snippet .press > span {
+    min-height: 2.9em;
+  }
+  /* The still picture shows what the button did */
+  .fit-snippet .press > :first-child {
+    opacity: 0;
+  }
+  .fit-hotels {
+    position: relative;
+    display: grid;
+    gap: 0.4em;
+  }
+  .fit-hotels > .fit-row {
+    z-index: 1;
+    background: none;
+  }
+  /* The hotel that is open */
+  .fit-hotels::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2.9em;
+    border-radius: 0.75em;
+    background: var(--color-accent-200);
+    content: "";
+  }
+
+  /* ---------- The texts ---------- */
+  .fit-text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    grid-row: 2 / 4;
+    grid-column: calc(var(--at) + 2);
+    align-items: center;
+    padding: clamp(1.25rem, 0.9rem + 0.9vw, 2rem) clamp(0.875rem, 0.2rem + 1.3vw, 1.75rem)
+      clamp(0.75rem, 0.6rem + 0.4vw, 1.125rem);
+    text-align: center;
+  }
+  .fit > li + li > .fit-text {
+    border-left: 1px solid var(--color-line);
+  }
+  .fit-text p {
+    margin-top: 0.5rem;
+    text-wrap: balance;
+  }
+  .fit-text .arrow-link {
+    margin-top: auto;
+    padding-top: 0.375rem;
+  }
+  .fit-text .arrow-link::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  /* Time runs along the top edge */
+  .fit-text::before {
+    position: absolute;
+    inset: -1px clamp(0.875rem, 0.2rem + 1.3vw, 1.75rem) auto;
+    height: 4px;
+    border-radius: 0 0 9rem 9rem;
+    background: var(--color-primary);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  [data-on] > .fit-text::before {
+    transform: none;
+  }
+  [data-on] > .fit-text {
+    --color-ink: var(--color-primary);
+  }
+  .fit-more {
+    margin-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Tablets: two by two */
+  @media (max-width: 1199px) {
+    .fit {
+      --columns: 2;
+      --over: 4.5rem;
+      grid-template-rows: clamp(19rem, 13rem + 16vw, 24rem) var(--over) auto auto;
+    }
+    .fit::after {
+      grid-area: 2 / 2 / 5 / -2;
+    }
+    .fit > :nth-child(3) {
+      --at: 0;
+    }
+    .fit > :nth-child(4) {
+      --at: 1;
+    }
+    .fit > :nth-child(n) > .fit-text {
+      border-left: 0;
+    }
+    .fit > :nth-child(n + 3) > .fit-text {
+      grid-row: 4;
+      border-top: 1px solid var(--color-line);
+    }
+    .fit > :nth-child(even) > .fit-text {
+      border-left: 1px solid var(--color-line);
+    }
+    .fit-more a {
+      padding-block: 0.8rem;
+    }
+  }
+
+  /* Phones: four cards to swipe through */
+  @media (max-width: 767px) {
+    .fit {
+      --over: 0rem;
+      display: flex;
+      gap: 0.75rem;
+      margin-inline: calc(var(--spacing-gutter) * -1);
+      padding: 0 var(--spacing-gutter) 0.5rem;
+      overflow-x: auto;
+      scroll-padding-inline: var(--spacing-gutter);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .fit::after {
+      content: none;
+    }
+    .fit > li {
+      display: flex;
+      flex: 0 0 min(86%, 24rem);
+      flex-direction: column;
+      overflow: clip;
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      scroll-snap-align: start;
+    }
+    .fit > li > .fit-scene {
+      height: 21rem;
+      flex: none;
+      border-radius: 0;
+      visibility: visible;
+      opacity: 1;
+    }
+    .fit-snippet {
+      --wide: min(20.5em, 100% - 2rem);
+      bottom: 1rem;
+      left: calc(50% - var(--wide) / 2);
+      padding-inline: 0.9em;
+    }
+    .fit-row {
+      padding-inline: 0.65em;
+    }
+    .fit > :nth-child(n) > .fit-text {
+      flex: 1;
+      padding: 1.25rem 1.125rem 0.75rem;
+      border: 0;
+    }
+    .fit-text::before {
+      content: none;
+    }
+    .fit > :nth-child(n) > .fit-text {
+      --color-ink: var(--color-gray-950);
+    }
+  }
+  @media (max-width: 389px) {
+    .fit-row {
+      gap: 0.45em;
+    }
+    .fit-extra {
+      display: none;
+    }
+  }
+
+  /* ---------- Motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    @media not (max-width: 767px) {
+      .fit-scene {
+        transition:
+          opacity 0.9s,
+          visibility 0s 0.9s;
+      }
+      [data-on] > .fit-scene {
+        transition-delay: 0s;
+      }
+      .fit-scene img {
+        transition: scale 7s linear;
+      }
+      :not([data-on]) > .fit-scene img {
+        scale: 1.07;
+      }
+      .fit-snippet {
+        transition: translate 0.9s var(--ease-out-expo);
+      }
+      :not([data-on]) > .fit-scene > .fit-snippet {
+        translate: 0 2rem;
+      }
+      [data-live] [data-on] > .fit-text::before {
+        animation: fit-time var(--every) linear;
+      }
+      [data-live] [data-on] .fit-tick {
+        animation: fit-pop 0.5s var(--ease-out-expo) calc(0.9s + var(--n) * 0.7s) backwards;
+      }
+      [data-live] [data-on] .fit-part {
+        animation: fit-in 0.7s var(--ease-out-expo) calc(0.6s + var(--n) * 0.35s) backwards;
+      }
+      [data-live] [data-on] .fit-hotels::before {
+        animation: fit-hotel var(--every) var(--ease-out-expo) forwards;
+      }
+    }
+  }
+  @keyframes fit-time {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes fit-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes fit-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75em);
+    }
+  }
+  @keyframes fit-hotel {
+    0%,
+    24% {
+      transform: none;
+      animation-timing-function: var(--ease-out-expo);
+    }
+    36%,
+    56% {
+      transform: translateY(3.3em);
+      animation-timing-function: var(--ease-out-expo);
+    }
+    68%,
+    100% {
+      transform: translateY(6.6em);
+    }
+  }
+}

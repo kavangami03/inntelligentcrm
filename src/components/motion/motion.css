@@ -1,0 +1,51 @@
+/* ==========================================================================
+   kavan-gsap-animations: shared styles (imported once from globals.css)
+   ========================================================================== */
+
+/* Elements hidden until their animation is ready (prevents a flash of the final state).
+   FAILSAFE: if JavaScript never runs, they become visible after 2.5 s anyway. */
+[data-kga-hide] {
+  visibility: hidden;
+  animation: kga-failsafe 0s linear 2.5s forwards;
+}
+@keyframes kga-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Loader overlays: visible in the server HTML, removed by JS; failsafe after 4 s. */
+.kga-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  animation: kga-loader-failsafe 0.4s ease 4s forwards;
+}
+@keyframes kga-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+html[data-kga-seen] .kga-loader[data-once] {
+  display: none;
+}
+
+/* Custom cursor only exists for real mice */
+@media (hover: none), (pointer: coarse) {
+  .kga-cursor {
+    display: none !important;
+  }
+}
+
+/* Reduced motion: never hide anything, never show intros */
+@media (prefers-reduced-motion: reduce) {
+  [data-kga-hide] {
+    visibility: visible !important;
+    animation: none !important;
+  }
+  .kga-loader {
+    display: none !important;
+  }
+}

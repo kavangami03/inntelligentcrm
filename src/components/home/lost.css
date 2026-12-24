@@ -1,0 +1,564 @@
+/* Where hotel sales work gets lost: the pigeonholes behind the front desk, and one screen. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .lost {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    gap: var(--spacing-grid);
+  }
+
+  /* ---------- The rack ---------- */
+  .rack {
+    --board: clamp(0.625rem, 0.45rem + 0.45vw, 1rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--board);
+    padding: var(--board);
+    border-radius: calc(var(--radius-card) * 1.1);
+    background: var(--color-brand-900);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  .rack > li {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  .rack p {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    padding: clamp(0.875rem, 0.7rem + 0.5vw, 1.25rem) clamp(0.5rem, 0.2rem + 1vw, 1.5rem)
+      clamp(0.75rem, 0.6rem + 0.4vw, 1rem);
+    font-size: var(--text-h5);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+    color: #ffffff;
+  }
+  /* One vanishing point for the whole rack: the inner walls are the borders of a box */
+  .hole {
+    --lid: 0.9em;
+    --floor: 1.7em;
+    --left: 2.1em;
+    --right: 0.9em;
+    position: relative;
+    height: 13.5em;
+    border-radius: 0.5rem;
+    overflow: clip;
+    background: var(--color-brand-900);
+    container-type: inline-size;
+    font-size: clamp(12px, 0.25rem + 0.58vw, 15px);
+  }
+  .rack > :nth-child(even) .hole {
+    --left: 0.9em;
+    --right: 2.1em;
+  }
+  .rack > :nth-child(-n + 2) .hole {
+    --lid: 1.8em;
+    --floor: 1.1em;
+  }
+  .hole::before,
+  .hole::after {
+    position: absolute;
+    inset: 0;
+    border-style: solid;
+    border-width: var(--lid) var(--right) var(--floor) var(--left);
+    content: "";
+  }
+  .hole::before {
+    border-color: var(--color-brand-950) color-mix(in oklab, var(--color-brand-900), white 7%)
+      color-mix(in oklab, var(--color-brand-900), white 18%)
+      color-mix(in oklab, var(--color-brand-900), white 7%);
+  }
+  /* The same box with the light on */
+  .hole::after {
+    border-color: color-mix(in oklab, var(--color-brand-800), black 48%)
+      color-mix(in oklab, var(--color-brand-800), black 22%)
+      color-mix(in oklab, var(--color-brand-700), white 12%)
+      color-mix(in oklab, var(--color-brand-800), black 22%);
+    background: var(--color-brand-800);
+  }
+  .things {
+    position: absolute;
+    inset: 0 0 calc(var(--floor) * 0.55);
+    z-index: 1;
+  }
+  .things > * {
+    position: absolute;
+    bottom: 0;
+  }
+  /* Blue dusk over the things whose turn it is not */
+  .dusk {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: color-mix(in oklab, var(--color-brand-600), white 12%);
+    mix-blend-mode: multiply;
+    opacity: 0;
+  }
+  .plate {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: 2;
+    padding: 0.2em 0.9em 0.25em;
+    border-radius: 0.45em 0.45em 0 0;
+    background: var(--color-accent-200);
+    font-size: max(12px, 0.93em);
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--color-gray-950);
+    transform: translateX(-50%);
+  }
+
+  /* ---------- The things in it ---------- */
+  .things :is(.slip, .slip-back, .letter, .binder, .sheet-doc, .sheet-back) {
+    border-radius: 0.4em;
+    background: #ffffff;
+    box-shadow: 0 0.8em 1.4em -0.5em rgb(2 12 26 / 0.65);
+    line-height: 1.35;
+    text-align: left;
+    color: var(--color-gray-700);
+  }
+  .things b {
+    font-weight: 600;
+    color: var(--color-gray-950);
+  }
+  .things :is(.slip, .sheet-doc) svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    color: var(--color-accent-600);
+  }
+  /* Message slip and bell */
+  .slip {
+    left: calc(50% - 10.2em);
+    display: grid;
+    gap: 0.5em;
+    width: 14.5em;
+    padding: 0.8em 1em 1em;
+    rotate: -3deg;
+  }
+  .things > .slip {
+    background: var(--color-accent-100);
+  }
+  .slip > span:not(.slip-text) {
+    display: flex;
+    gap: 0.45em;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .slip > span > b {
+    margin-right: auto;
+  }
+  .slip > .slip-text {
+    font-weight: 500;
+    color: var(--color-gray-950);
+  }
+  .things > .slip-back {
+    left: calc(50% - 9em);
+    width: 13.5em;
+    height: 9.4em;
+    background: var(--color-accent-300);
+    rotate: 3deg;
+  }
+  .bell {
+    left: calc(50% + 5.2em);
+    width: 5.4em;
+    height: auto;
+  }
+  /* Letters */
+  .letter {
+    left: calc(50% - 7.6em);
+    width: 15.2em;
+    height: 8.6em;
+  }
+  .things > .letter:nth-child(1) {
+    background: var(--color-accent-300);
+    transform: translate(1.6em, -1.7em) rotate(5deg);
+  }
+  .things > .letter:nth-child(2) {
+    background: var(--color-accent-200);
+    transform: translate(-1.2em, -1em) rotate(-4deg);
+  }
+  .things > .letter:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 1.5em;
+  }
+  .letter > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Binder with a cobweb */
+  .web {
+    top: 0;
+    right: 0;
+    width: 9.5em;
+    color: rgb(255 255 255 / 0.4);
+  }
+  .spine {
+    left: calc(50% - 9.1em);
+    width: 2.6em;
+    height: 9.8em;
+    border-radius: 0.3em 0.3em 0 0;
+    background: var(--color-accent-300);
+  }
+  .spine + .spine {
+    left: calc(50% - 6.3em);
+    height: 9em;
+    background: var(--color-brand-700);
+  }
+  .spine::after {
+    position: absolute;
+    bottom: 1.3em;
+    left: calc(50% - 0.55em);
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 50%;
+    background: rgb(2 12 26 / 0.4);
+    content: "";
+  }
+  .things > .binder {
+    left: calc(50% - 2.9em);
+    width: 11.8em;
+    height: 9.9em;
+    padding: 1.5em 0.9em 0 2em;
+    border-radius: 0.3em 0.5em 0.3em 0.3em;
+    background: linear-gradient(90deg, var(--color-accent-700) 1.1em, var(--color-accent-500) 0);
+    rotate: -4deg;
+    transform-origin: 0 100%;
+  }
+  .binder > span {
+    display: block;
+    padding: 0.55em 0.7em 0.65em;
+    border-radius: 0.3em;
+    background: #ffffff;
+    font-size: max(12px, 0.93em);
+  }
+  .binder b {
+    display: block;
+    white-space: nowrap;
+  }
+  /* Spreadsheet and clock */
+  .sheet-doc {
+    left: calc(50% - 10.2em);
+    width: 14.4em;
+    padding: 0.75em 0.85em 0.95em;
+    rotate: 2deg;
+  }
+  .things > .sheet-back {
+    left: calc(50% - 10em);
+    width: 14em;
+    height: 10em;
+    background: var(--color-accent-200);
+    rotate: -4deg;
+  }
+  .sheet-doc > b {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    margin-bottom: 0.6em;
+    white-space: nowrap;
+  }
+  .sheet-doc > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 0.3em;
+    background: var(--color-gray-200);
+  }
+  .sheet-doc i {
+    display: grid;
+    height: 1.55em;
+    align-items: center;
+    padding-inline: 0.45em;
+    background: #ffffff;
+  }
+  .sheet-doc i[data-on]::before {
+    height: 0.4em;
+    border-radius: 9em;
+    background: var(--color-accent-300);
+    content: "";
+  }
+  .things > .clock {
+    bottom: 3.4em;
+    left: calc(50% + 5.3em);
+    width: 5.6em;
+    height: 5.6em;
+  }
+  .clock path[class] {
+    transform-origin: 32px 32px;
+  }
+  .clock .hour {
+    transform: rotate(150deg);
+  }
+
+  /* ---------- One screen ---------- */
+  .lost-aside {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    max-width: 62rem;
+    margin: clamp(0.75rem, 0.5rem + 0.8vw, 1.5rem) auto 0;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .found {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: space-between;
+    overflow: clip;
+    padding: clamp(1.5rem, 1.1rem + 1vw, 2.25rem) clamp(1.125rem, 0.4rem + 2.2vw, 3rem) 0;
+    border-radius: calc(var(--radius-card) * 1.1);
+    background: var(--color-accent-200);
+    color: var(--color-gray-800);
+  }
+  .found > p {
+    max-width: 30rem;
+    margin: auto;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-gray-950);
+  }
+  .found-screen {
+    margin-top: clamp(1.25rem, 0.9rem + 1vw, 2.25rem);
+    padding: 0.5em 0.75em 0.75em;
+    border-radius: 1.1em 1.1em 0 0;
+    background: #ffffff;
+    box-shadow: 0 -0.5em 3em -1em rgb(10 27 48 / 0.35);
+    font-size: clamp(14px, 0.7rem + 0.3vw, 17px);
+    line-height: 1.4;
+  }
+  .found-screen b {
+    font-weight: 600;
+    color: var(--color-gray-950);
+  }
+  .found-screen :is(.found-head, .found-plan, li) {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    gap: 0.75em;
+    align-items: center;
+    min-height: 4.05em;
+    padding-inline: 0.75em;
+    border-radius: 0.8em;
+  }
+  .found-head {
+    justify-content: space-between;
+    color: var(--color-gray-600);
+  }
+  .found-head > b {
+    font-size: 1.12em;
+    letter-spacing: -0.015em;
+  }
+  .found-screen li::after {
+    position: absolute;
+    inset: 0 0.75em auto;
+    border-top: 1px solid var(--color-gray-200);
+    content: "";
+  }
+  /* The line that is lit */
+  .found-screen :is(.found-head, .found-plan, li)::before {
+    position: absolute;
+    inset: 2px 0;
+    z-index: -1;
+    border-radius: 0.8em;
+    background: var(--color-accent-100);
+    opacity: 0;
+    content: "";
+  }
+  .found-word {
+    width: 5.4em;
+    flex: none;
+    padding: 0.2em 0;
+    border-radius: 9em;
+    background: var(--color-gray-100);
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-gray-950);
+  }
+  li:nth-child(2) > .found-word {
+    background: var(--color-accent-200);
+  }
+  li:nth-child(3) > .found-word {
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  li:nth-child(4) > .found-word {
+    background: var(--color-gray-950);
+    color: #ffffff;
+  }
+  .found-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-gray-600);
+  }
+  .found-name > b {
+    display: block;
+  }
+  .found-screen i {
+    display: grid;
+    width: 2.3em;
+    height: 2.3em;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-size: max(12px, 0.8em);
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-brand-900);
+  }
+  .found-plan {
+    color: var(--color-gray-600);
+  }
+  .found-plan > b {
+    margin-right: auto;
+  }
+  .found-plan > svg {
+    width: 1.25em;
+    height: 1.25em;
+    color: var(--color-accent-600);
+  }
+
+  @media (max-width: 1199px) {
+    .lost {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lost-aside,
+    .found {
+      grid-row: auto;
+      grid-column: auto;
+    }
+    .lost-aside {
+      margin-bottom: clamp(0.75rem, 0.5rem + 0.8vw, 1.5rem);
+    }
+    .hole {
+      font-size: clamp(12px, 0.1rem + 1.35vw, 15px);
+    }
+  }
+  @media (max-width: 767px) {
+    .hole {
+      height: 12.6em;
+    }
+  }
+  @media (max-width: 575px) {
+    .rack {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rack > li .hole {
+      --left: 1.5em;
+      --right: 1.5em;
+      height: 12.4em;
+      font-size: clamp(12px, 3.7vw, 15px);
+    }
+  }
+  @media (max-width: 389px) {
+    .found {
+      padding-inline: 0.75rem;
+    }
+    .found-screen li > i {
+      display: none;
+    }
+  }
+
+  /* ---------- The light moves on ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hole::after,
+    .dusk,
+    .found-screen ::before {
+      transition: opacity 0.6s;
+    }
+    .things > * {
+      transition: translate 0.8s var(--ease-out-expo);
+    }
+    /* Everything is dim but the hole whose turn it is */
+    [data-live].lost .hole::after {
+      opacity: 0;
+    }
+    [data-live].lost .dusk {
+      opacity: 1;
+    }
+    .lost[data-step="0"] > .rack > :nth-child(1) .hole::after,
+    .lost[data-step="1"] > .rack > :nth-child(2) .hole::after,
+    .lost[data-step="2"] > .rack > :nth-child(3) .hole::after,
+    .lost[data-step="3"] > .rack > :nth-child(4) .hole::after {
+      opacity: 1;
+    }
+    .lost[data-step="0"] > .rack > :nth-child(1) .dusk,
+    .lost[data-step="1"] > .rack > :nth-child(2) .dusk,
+    .lost[data-step="2"] > .rack > :nth-child(3) .dusk,
+    .lost[data-step="3"] > .rack > :nth-child(4) .dusk {
+      opacity: 0;
+    }
+    .lost[data-live][data-step="0"] .found-screen li:nth-child(1)::before,
+    .lost[data-live][data-step="1"] .found-screen li:nth-child(2)::before,
+    .lost[data-live][data-step="2"] .found-plan::before,
+    .lost[data-live][data-step="3"] .found-head::before {
+      opacity: 1;
+    }
+    /* What is lost shows itself for a moment */
+    .lost[data-live][data-step="0"] .slip,
+    .lost[data-live][data-step="1"] .letter:nth-child(3),
+    .lost[data-live][data-step="2"] .binder,
+    .lost[data-live][data-step="3"] .sheet-doc {
+      translate: 0 -0.55em;
+    }
+    .lost[data-live][data-step="0"] .bell {
+      animation: bell-ring 0.7s 0.2s;
+      transform-origin: 50% 100%;
+    }
+    /* An afternoon goes by */
+    .lost[data-live][data-step="3"] .hour {
+      animation: hour-hand 2.2s var(--ease-in-out-circ) backwards;
+    }
+    .lost[data-live][data-step="3"] .minute {
+      animation: minute-hand 2.2s var(--ease-in-out-circ) backwards;
+    }
+    /* Entrance: the things drop into the rack, the screen rises */
+    .found-screen {
+      transition: translate 1s var(--ease-out-expo) 0.3s;
+    }
+    .lost[data-wait] .things > * {
+      translate: 0 -16em;
+      transition: none;
+    }
+    .lost[data-wait] .found-screen {
+      translate: 0 40%;
+      transition: none;
+    }
+  }
+  @keyframes bell-ring {
+    20%,
+    60% {
+      transform: rotate(-5deg);
+    }
+    40%,
+    80% {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes hour-hand {
+    from {
+      transform: rotate(30deg);
+    }
+  }
+  @keyframes minute-hand {
+    from {
+      transform: rotate(-1440deg);
+    }
+  }
+}

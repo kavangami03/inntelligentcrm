@@ -1,0 +1,559 @@
+/* Product close-ups: sized in em, so one font-size scales the whole panel. This is the still picture
+   of the first step. How the parts move on the feature cards is in scenes.css. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .mini {
+    padding-bottom: 0.9em;
+    overflow: clip;
+    border-radius: 1em 1em 0 0;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px var(--color-line);
+    font-size: clamp(13px, 3.05cqw, 15px);
+    line-height: 1.35;
+    text-align: left;
+  }
+  .mini b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .mini i {
+    font-style: normal;
+  }
+  .mini svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+  }
+  /* Chart colours: four steps of the brand, always in this order */
+  .mini [data-b="0"] {
+    --b: var(--color-brand-800);
+  }
+  .mini [data-b="1"] {
+    --b: var(--color-accent-500);
+  }
+  .mini [data-b="2"] {
+    --b: var(--color-accent-300);
+  }
+  .mini [data-b="3"] {
+    --b: var(--color-accent-200);
+  }
+
+  .mini-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 3.6em;
+    padding: 0.7em 1.1em;
+  }
+  .mini-head > b {
+    margin-right: auto;
+    font-size: 1.15em;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .mini .seg {
+    display: inline-flex;
+    padding: 0.2em;
+    border-radius: 0.6em;
+    background: var(--color-surface);
+  }
+  .mini .seg > span {
+    position: relative;
+    z-index: 0;
+    padding: 0.25em 0.7em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .mini .seg > span::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 0.45em;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(10 27 48 / 0.16);
+    content: "";
+    opacity: 0;
+  }
+  .mini .seg > span[data-on] {
+    color: var(--color-ink);
+  }
+  .mini .seg > span[data-on]::before {
+    opacity: 1;
+  }
+  .mini .pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.35em 0.6em;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6em;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  /* The button that exports: its arrow turns into a tick */
+  .mini .pick > i {
+    display: grid;
+  }
+  .mini .pick > i > svg {
+    grid-area: 1 / 1;
+  }
+  .mini .pick > i > :last-child {
+    opacity: 0;
+  }
+  .mini .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.2em 0.7em;
+    border-radius: 9em;
+    background: var(--color-surface);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-copy);
+  }
+  .mini .chip:is([data-level="High"], [data-stage="Definite"], [data-state="Due"]) {
+    background: var(--color-brand-800);
+    color: #ffffff;
+  }
+  .mini .chip:is([data-level="Medium"], [data-stage="Tentative"]) {
+    background: var(--color-accent-200);
+    color: var(--color-ink);
+  }
+  .mini .owner {
+    display: grid;
+    width: 2em;
+    height: 2em;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-size: max(12px, 0.85em);
+    line-height: 1;
+    font-weight: 600;
+    color: var(--color-brand-900);
+  }
+  .mini-rows {
+    padding-inline: 1.1em;
+  }
+  .mini-rows > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    min-height: 3.75em;
+    border-top: 1px solid var(--color-line);
+  }
+  .mini-rows > [data-on] {
+    margin-inline: -0.5em;
+    padding: 0.7em 0.5em;
+    border-color: transparent;
+    border-radius: 0.8em;
+    background: var(--color-surface);
+  }
+  .mini-rows > [data-on] + div {
+    border-color: transparent;
+  }
+  .mini-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mini-name > b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* --v0 and --v1: how full a bar is in the first and in the second step */
+  .mini .bar {
+    --v: var(--v0);
+    display: block;
+    height: 0.55em;
+    overflow: clip;
+    border-radius: 9em;
+  }
+  .mini .bar::before {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--b, var(--color-brand-800));
+    content: "";
+    transform: translateX(calc((var(--v) - 1) * 100%));
+  }
+  /* --x: where a part starts, --s: its share. Both of the full width */
+  .mini .stack {
+    position: relative;
+    display: block;
+    height: 0.85em;
+    overflow: clip;
+    border-radius: 9em;
+    transform-origin: left;
+  }
+  .mini .stack > i {
+    --x: var(--x0);
+    --s: var(--s0);
+    position: absolute;
+    inset: 0;
+    background: var(--b);
+    transform: translateX(calc(var(--x) * 100%)) scaleX(calc(var(--s) - var(--gap, 0.007)));
+    transform-origin: left;
+  }
+  .mini .stack > :last-child {
+    --gap: 0;
+  }
+  .mini .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1em;
+  }
+  .mini :is(.keys, .legend) [data-b]::before,
+  .mini .legend[data-b]::before {
+    content: "";
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    margin-right: 0.4em;
+    border-radius: 0.2em;
+    background: var(--b);
+  }
+  /* Pictures or values that take turns in one place */
+  .mini :is(.days, .grids, .task-state) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mini .swap {
+    display: inline-grid;
+  }
+  .mini :is(.days, .grids, .task-state, .swap) > * {
+    grid-area: 1 / 1;
+  }
+  .mini .days > :not(:has([data-on])),
+  .mini .grids > :not([data-on]),
+  .mini .swap > :not([data-on]) {
+    visibility: hidden;
+    opacity: 0;
+  }
+  /* Only in the scenes: the card that lifts the answer off the screen, and the line of time */
+  .mini :is(.lens, .rooms-now) {
+    display: none;
+  }
+
+  /* ---------- 1. Leads ---------- */
+  .mini-rows > .lead {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .lead-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+  }
+  .lead:not([data-on]) > .press {
+    display: none;
+  }
+
+  /* ---------- 2. Today ---------- */
+  .today-week {
+    --day: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.3em;
+    margin: 0 1.1em 0.5em;
+  }
+  .today-week:has(> :nth-child(4) [data-on]) {
+    --day: 3;
+  }
+  .today-week::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc((100% - 4 * 0.3em) / 5);
+    border-radius: 0.6em;
+    background: var(--color-brand-800);
+    content: "";
+    transform: translateX(calc(var(--day) * (100% + 0.3em)));
+  }
+  .today-week > span {
+    position: relative;
+    padding: 0.4em 0 0.5em;
+    text-align: center;
+  }
+  .today-week > span > span {
+    display: flex;
+    justify-content: center;
+    gap: 0.2em;
+    margin-top: 0.3em;
+  }
+  .today-week i {
+    width: 0.35em;
+    height: 0.35em;
+    border-radius: 50%;
+    background: var(--color-accent-500);
+  }
+  .today-week > :has([data-on]) {
+    color: var(--color-accent-100);
+  }
+  .today-week > :has([data-on]) b {
+    color: #ffffff;
+  }
+  .today-week > :has([data-on]) i {
+    background: var(--color-accent-300);
+  }
+  .task {
+    font-variant-numeric: tabular-nums;
+  }
+  .task > span:first-child {
+    width: 2.7em;
+    flex: none;
+  }
+  .task > svg {
+    color: var(--color-accent-600);
+  }
+  /* Nothing before its turn, then due, then done */
+  .task-state {
+    justify-items: end;
+  }
+  .task-state > .chip {
+    visibility: hidden;
+  }
+  .task[data-on] [data-state="Due"],
+  .task:is([data-turn="5"], [data-turn="6"], [data-turn="7"]) [data-state="Done"] {
+    visibility: visible;
+  }
+
+  /* ---------- 3. RFPs ---------- */
+  .grid-totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6em;
+    margin: 0.1em 1.1em 0.7em;
+  }
+  .grid-totals > span {
+    padding: 0.7em 0.8em;
+    border-radius: 0.7em;
+    background: var(--color-surface);
+  }
+  .grid-totals b {
+    display: block;
+    font-size: 1.2em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .grid-totals > [data-stage="Tentative"] {
+    background: var(--color-accent-200);
+    color: var(--color-gray-800);
+  }
+  .grid-totals > [data-stage="Definite"] {
+    background: var(--color-brand-800);
+    color: var(--color-accent-100);
+  }
+  .grid-totals > [data-stage="Definite"] b {
+    color: #ffffff;
+  }
+  .mini-rows > .rfp {
+    min-height: 3.1em;
+    font-variant-numeric: tabular-nums;
+  }
+  .rfp > b:first-child {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rfp > b:last-child {
+    width: 4.2em;
+    text-align: right;
+  }
+  /* Only shown where the list is cut short */
+  .rfp-more {
+    display: none;
+    padding: 0.6em 0 0.1em;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* ---------- 4. Map to Success ---------- */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6em;
+    padding: 0.1em 1.1em;
+  }
+  .plan-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+    min-width: 0;
+    padding: 0.75em 0.8em 0.85em;
+    border: 1px solid var(--color-line);
+    border-radius: 0.8em;
+  }
+  .plan-goal > span,
+  .legend {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .plan-goal > span > b,
+  .legend > b {
+    margin-left: auto;
+    padding-left: 0.4em;
+  }
+  .plan-goal > span > b {
+    font-size: max(12px, 0.93em);
+  }
+  .plan-goal > .bar {
+    margin-top: 0.2em;
+    background: var(--color-surface-2);
+  }
+  .tick {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tick > i {
+    position: relative;
+    display: grid;
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+    place-items: center;
+    border: 1.5px solid var(--color-gray-300);
+    border-radius: 50%;
+    color: #ffffff;
+  }
+  .tick > i::before {
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 50%;
+    background: var(--color-brand-800);
+    content: "";
+  }
+  .tick > i svg {
+    position: relative;
+    width: 0.85em;
+    stroke-width: 3;
+  }
+  .tick:not([data-on]) > i > svg,
+  .tick:not([data-on]) > i::before {
+    opacity: 0;
+  }
+
+  /* ---------- 5. Revenue ---------- */
+  .sellers {
+    padding: 0 1.1em;
+  }
+  .seller {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25em 0.75em;
+    align-items: center;
+    margin-top: 0.85em;
+  }
+  .seller > .owner {
+    grid-row: span 3;
+  }
+  .seller > span {
+    display: flex;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+  }
+  .seller .swap {
+    justify-items: end;
+  }
+  .time {
+    margin-top: 1.1em;
+    padding-top: 0.85em;
+    border-top: 1px solid var(--color-line);
+  }
+  .time > .stack {
+    margin-block: 0.5em 0.4em;
+  }
+  .time > .keys {
+    column-gap: 0.75em;
+  }
+
+  /* ---------- 6. Rooms ---------- */
+  .rooms {
+    --name: 5.8em;
+    padding-inline: 1.1em;
+  }
+  .rooms-hours {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0.1em 0 0.5em var(--name);
+    white-space: nowrap;
+  }
+  .rooms > div {
+    display: grid;
+    grid-template-columns: var(--name) minmax(0, 1fr);
+    align-items: center;
+    min-height: 4.3em;
+    border-top: 1px solid var(--color-line);
+  }
+  .rooms-day {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    height: 100%;
+    padding-block: 0.4em;
+    background: repeating-linear-gradient(90deg, var(--color-line) 0 1px, #0000 1px 25%);
+  }
+  .rooms-day > span {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    grid-column: var(--from) / var(--to);
+    justify-content: center;
+    min-width: 0;
+    margin-inline: 2px;
+    padding: 0.2em 0.5em;
+    border-radius: 0.5em;
+    background: var(--b);
+    font-size: max(12px, 0.93em);
+    line-height: 1.25;
+    white-space: nowrap;
+    color: var(--color-gray-900);
+  }
+  .rooms-day > span > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rooms-day > [data-b="0"] {
+    color: var(--color-accent-100);
+  }
+  .rooms-day > [data-b="0"] b {
+    color: #ffffff;
+  }
+
+  /* Smallest phones: one event per room, as wide as the day, and a shorter head */
+  @container (max-width: 17.5rem) {
+    .rooms-day > [data-at] {
+      grid-column: 1 / -1;
+    }
+    .rooms-day > :not([data-at]),
+    .rooms-hours,
+    .mini .pick > :is(svg, i) {
+      display: none;
+    }
+    .mini .seg > span {
+      padding-inline: 0.5em;
+    }
+    .grid-totals > span {
+      padding-inline: 0.55em;
+    }
+    .plan-grid {
+      gap: 0.45em;
+      padding-inline: 0.7em;
+    }
+    .plan-grid > div {
+      padding-inline: 0.5em;
+    }
+    .plan-goal > span > b,
+    .legend > b {
+      padding-left: 0.2em;
+    }
+  }
+}

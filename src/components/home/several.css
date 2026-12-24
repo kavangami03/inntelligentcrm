@@ -1,0 +1,277 @@
+/* Several hotels: one wide picture of three hotels. The account of the first is copied to the others. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  /* ---------- Three hotels ---------- */
+  .hotels {
+    --photo: clamp(19rem, 9.6rem + 15.4vw, 28rem);
+    --corner: calc(var(--radius-card) * 1.2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    container-type: inline-size;
+  }
+  .hotel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+  .hotel-photo {
+    position: relative;
+    width: 100%;
+    height: var(--photo);
+    overflow: clip;
+    background: var(--color-surface-2);
+  }
+  .hotel:first-child > .hotel-photo {
+    border-radius: var(--corner) 0 0 var(--corner);
+  }
+  .hotel:last-child > .hotel-photo {
+    border-radius: 0 var(--corner) var(--corner) 0;
+  }
+  .hotel-photo > img {
+    object-fit: cover;
+  }
+
+  /* ---------- The account in each hotel ---------- */
+  .account {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: min(100% - 1.25rem, 25rem);
+    margin-top: -7rem;
+    padding: clamp(1rem, 0.7rem + 1vw, 1.625rem);
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    box-shadow: 0 1.5rem 3rem -1.75rem color-mix(in oklab, var(--color-gray-950) 50%, transparent);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .hotel:first-child > .account {
+    z-index: 2; /* the copies come out from under it */
+  }
+  .account svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+  .account-hotel {
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-link);
+  }
+  .account > b {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .account-with {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .account-with > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+  }
+  .account-with i {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    margin-right: -0.875rem;
+    border: 2px solid var(--color-canvas);
+    border-radius: 50%;
+    background: var(--color-accent-200);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .account-with i:nth-child(2) {
+    background: var(--color-accent-300);
+  }
+  .account-with i:nth-child(3) {
+    margin-right: 0.125rem;
+  }
+  .account-go,
+  .account-done {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-top: 1.125rem;
+    border-radius: 9rem;
+    background: var(--color-surface);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-link);
+  }
+  .account-go {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    cursor: pointer;
+    user-select: none;
+  }
+  .account-go:hover {
+    background: var(--color-primary-hover);
+  }
+
+  /* The button is pressed, two copies leave the first hotel, each is ticked off when it arrives */
+  @media (prefers-reduced-motion: no-preference) {
+    .account {
+      transition: translate 1.1s cubic-bezier(0.6, 0, 0.15, 1) calc(0.2s + var(--i) * 0.12s);
+    }
+    .account-go {
+      transition:
+        scale 0.4s var(--ease-out-expo),
+        background-color 0.2s;
+    }
+    .account-done > span {
+      transition: opacity 0.35s calc(1.05s + var(--i) * 0.12s);
+    }
+    .account-done > span > svg {
+      transition: scale 0.6s var(--ease-out-expo) calc(1.05s + var(--i) * 0.12s);
+    }
+    .hotels[data-wait] .account {
+      translate: calc(var(--i) * -100cqw / 3) 0;
+    }
+    .hotels[data-wait] .account-go {
+      scale: 0.95;
+    }
+    .hotels[data-wait] .account-done > span {
+      opacity: 0;
+    }
+    .hotels[data-wait] .account-done svg {
+      scale: 0;
+    }
+    .hotels[data-wait] :is(.account, .account-go, .account-done *) {
+      transition: none;
+    }
+  }
+  .account-done > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ---------- Four points, then the customer ---------- */
+  .several-points {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.75rem, 1.2rem + 1.6vw, 3rem) clamp(1.5rem, 0.6rem + 2.4vw, 3.5rem);
+    margin-top: clamp(2.5rem, 1.9rem + 2.2vw, 4.25rem);
+  }
+  .several-points > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .several-points svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    stroke-width: 1.75;
+    color: var(--color-primary);
+  }
+  .several-points p {
+    max-width: 20rem;
+    text-wrap: balance;
+  }
+  .several-points b {
+    display: block;
+    margin-bottom: 0.125rem;
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: var(--text-h4--line-height);
+    letter-spacing: var(--text-h4--letter-spacing);
+    color: var(--color-ink);
+  }
+  .several-quote {
+    margin-top: clamp(2.25rem, 1.75rem + 1.9vw, 3.75rem);
+    padding-top: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+    border-top: 1px solid var(--color-line);
+    text-align: center;
+  }
+  .several-quote blockquote {
+    max-width: 46rem;
+    margin-inline: auto;
+    font-size: clamp(1.1875rem, 1.1rem + 0.42vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  .several-quote figcaption {
+    margin-top: 0.625rem;
+    font-size: var(--text-small);
+  }
+  .several-quote b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 1199px) {
+    .several-points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 991px) {
+    .account > b {
+      font-size: 1.0625rem;
+    }
+  }
+  /* The picture turns: hotels in a column, the accounts overlap its right side */
+  @media (max-width: 767px) {
+    .hotels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hotel {
+      display: grid;
+      grid-template-columns: 42% minmax(0, 1fr);
+      align-items: center;
+    }
+    .hotel-photo {
+      height: 100%;
+    }
+    .hotel:first-child > .hotel-photo {
+      border-radius: var(--corner) var(--corner) 0 0;
+    }
+    .hotel:last-child > .hotel-photo {
+      border-radius: 0 0 var(--corner) var(--corner);
+    }
+    .account {
+      width: auto;
+      margin: 0.5rem 0 0.5rem -2rem;
+    }
+    .hotels[data-wait] .account {
+      translate: 0 calc(var(--i) * (-100% - 1rem));
+    }
+  }
+  @media (max-width: 575px) {
+    .several-points {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.375rem;
+    }
+    .several-points > li {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1rem;
+      text-align: left;
+    }
+    .several-points p {
+      max-width: none;
+      text-wrap: pretty;
+    }
+  }
+}

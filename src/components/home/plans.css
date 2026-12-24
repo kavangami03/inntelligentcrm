@@ -1,0 +1,105 @@
+/* Pricing: two plans with the same rows in the same order, one light and one in the brand blue. */
+@layer theme, base, components, utilities; /* fixed order, whichever file loads first */
+@layer components {
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-grid);
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+  .plan {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    gap: 0;
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1.25rem, 0.7rem + 2vw, 3rem);
+    border-radius: calc(var(--radius-card) * 1.2);
+    text-align: center;
+  }
+  .plan:not(.theme-brand) {
+    background: var(--color-surface);
+  }
+  .plan > p {
+    margin-top: 0.25rem;
+  }
+  .plan-prices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(1.25rem, 1rem + 0.9vw, 2rem);
+    padding-block: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+    border-radius: calc(var(--radius-card) * 0.7);
+    background: var(--color-canvas);
+  }
+  .theme-brand > .plan-prices {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .plan-prices > div {
+    padding-inline: 0.5rem;
+  }
+  .plan-prices > div + div {
+    border-left: 1px solid var(--color-line);
+  }
+  .plan-prices :is(dt, dd) {
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+  .plan-prices dt {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .plan-prices b {
+    display: block;
+    margin-block: 0.15rem;
+    font-size: clamp(2.125rem, 1.75rem + 1.15vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--color-primary);
+  }
+  .plan-prices span {
+    display: block;
+  }
+  .plan-rows {
+    margin-top: 0.75rem;
+  }
+  .plan-rows > div {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.875rem;
+  }
+  .plan-rows > div + div {
+    border-top: 1px solid var(--color-line);
+  }
+  .plan-rows dt {
+    max-width: 21rem;
+    text-align: left;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .plan-rows dd {
+    flex: none;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .plan > :last-child {
+    margin-top: 1rem;
+  }
+  .plans-note {
+    margin-top: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+    font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+  .plans-note + .section-end {
+    margin-top: 0;
+  }
+  @media (max-width: 767px) {
+    .plans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
